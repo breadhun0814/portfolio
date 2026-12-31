@@ -756,18 +756,24 @@ body.keys[data-desk="olive"]:before{background-size:328px 328px;mix-blend-mode:o
 #miniature .cord>div svg{height:.41em;width:.59em;padding:.078em;background:linear-gradient(#fffdf5,#dfd6c3);border:1px solid #fff7ec;box-shadow:0 2px #a79a82,0 4px 5px #16130855;border-radius:.1em;stroke:var(--accent);stroke-width:1.7;fill:none;stroke-linejoin:round;stroke-linecap:round}
 #miniature .pulses{filter:drop-shadow(0 0 5px white)}
 @media(prefers-reduced-motion:no-preference){
-#miniature .pulses{animation:flowMini 2s linear infinite}
+#miniature .pulses{animation:flowMini 1.4s linear infinite}
 #miniature .model,#miniature .cord{animation:riseMini .32s ease-out both}
 }
-@keyframes flowMini{to{stroke-dashoffset:-172}}
-@keyframes riseMini{from{opacity:.65;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes flowMini{to{stroke-dashoffset:var(--step,-86)}}
+@keyframes riseMini{from{opacity:.65;transform:translateY(3px)}to{opacity:1;transform:none}}
 #miniature .cord>div:before{content:"";position:absolute;top:45%;height:4px;width:2.45em;background:#efe7d6;box-shadow:0 2px 3px #34211770;z-index:-1}
 #miniature .cord>div{isolation:isolate}
-#miniature .model:after{content:"";position:absolute;top:calc(46% - var(--band)*.19);right:6%;width:8%;height:7%;background:linear-gradient(#eee,var(--accent) 30%,var(--accent) 74%,#222);border:1px solid #fff8;box-shadow:0 2px 3px #1f1c1870;border-radius:2px}
-#miniature .right:after{right:auto;left:6%}
-#miniature:not(:has(.cord)) .model:after{display:none}
-#miniature[data-current^="3-"] .model:not(.right):after{right:10%}
-#miniature[data-current^="3-"] .right:after{left:10%}</style><header><h1>이장훈<span>소프트웨어 개발자</span></h1><a class="tools" href="#list">목록 보기</a><a href="https://github.com/breadhun0814" target="_blank" rel="noopener">GitHub ↗</a><button id="audio" class="tools" aria-label="타건음"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9H6L12 4V20L6 15H2ZM16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg>타건음 켜짐</button><div class="palette" role="group" aria-label="배경 색상"><span>배경</span><button type="button" title="올리브" data-tone="olive" aria-label="올리브 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#85885a;--bottom:#44492d"></button><button type="button" title="안개 블루" data-tone="sky" aria-label="안개 블루 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#d8e5f1;--bottom:#a1b8d3"></button><button type="button" title="라일락" data-tone="lilac" aria-label="라일락 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#e7dff1;--bottom:#c4b0d6"></button><button type="button" title="민트" data-tone="mint" aria-label="민트 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#d8e5dc;--bottom:#b4c8c0"></button></div></header><div class="props" aria-hidden="true"></div>
+
+#miniature .model.fitted{width:var(--w);height:var(--tile);top:calc(var(--cy) - var(--tile)*.5)}
+#miniature .model.fitted i{position:absolute;left:var(--offset);width:var(--tile)}
+#miniature .model.right.fitted i{left:auto;right:var(--offset)}
+#miniature .cord>svg{stroke-linejoin:round;stroke-linecap:round}
+#miniature:not([data-current^="6-"]) .pulses{filter:none}
+#miniature{overflow:clip visible}
+@media(prefers-reduced-motion:no-preference){
+#miniature[data-current^="5-"] .cord>svg g{animation:tracks 1.5s ease-in-out infinite alternate}
+#miniature[data-current^="5-"] .cord>svg g:nth-child(even){animation-delay:-1s}}
+@keyframes tracks{from{opacity:.58}to{opacity:1}}</style><header><h1>이장훈<span>소프트웨어 개발자</span></h1><a class="tools" href="#list">목록 보기</a><a href="https://github.com/breadhun0814" target="_blank" rel="noopener">GitHub ↗</a><button id="audio" class="tools" aria-label="타건음"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9H6L12 4V20L6 15H2ZM16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg>타건음 켜짐</button><div class="palette" role="group" aria-label="배경 색상"><span>배경</span><button type="button" title="올리브" data-tone="olive" aria-label="올리브 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#85885a;--bottom:#44492d"></button><button type="button" title="안개 블루" data-tone="sky" aria-label="안개 블루 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#d8e5f1;--bottom:#a1b8d3"></button><button type="button" title="라일락" data-tone="lilac" aria-label="라일락 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#e7dff1;--bottom:#c4b0d6"></button><button type="button" title="민트" data-tone="mint" aria-label="민트 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#d8e5dc;--bottom:#b4c8c0"></button></div></header><div class="props" aria-hidden="true"></div>
 <main><div><div class="line">작업 목록 <small>01 — 09</small><a id="mode" href="#keyboard">키보드 보기 ↗</a></div><div class="guide" role="group" aria-label="키보드 단축키"><span><kbd>1~9</kbd> 프로젝트 선택</span><span><kbd>←</kbd><kbd>→</kbd> 프로젝트 이동</span><span><kbd>Enter</kbd> 프로젝트 링크 열기</span><span><kbd>Esc</kbd> 선택 해제</span></div><svg class="wire" aria-hidden="true" viewBox="0 0 440 185" preserveAspectRatio="xMinYMax meet"><defs>
 <linearGradient id="satin" ><stop offset="0%" stop-color="#514b42"/><stop offset="4%" stop-color="#918880"/><stop offset="12%" stop-color="#dbd7ce"/><stop offset="21%" stop-color="#faf9f3"/><stop offset="32%" stop-color="#bebbb3"/><stop offset="36%" stop-color="#f2eee7"/><stop offset="52%" stop-color="#c6c1b8"/><stop offset="68%" stop-color="#8c8882"/><stop offset="86%" stop-color="#5c574e"/><stop offset="92%" stop-color="#9b968d"/><stop offset="100%" stop-color="#5e5951"/></linearGradient>
 <linearGradient id="rubber" ><stop offset="0%" stop-color="#625b50"/><stop offset="10%" stop-color="#a89e8e"/><stop offset="27%" stop-color="#e9e1d5"/><stop offset="43%" stop-color="#ded4c1"/><stop offset="67%" stop-color="#b9af9e"/><stop offset="90%" stop-color="#817667"/><stop offset="100%" stop-color="#564f45"/></linearGradient>
@@ -1215,6 +1221,47 @@ if(i>=0){e.preventDefault();if(e.repeat)return;press(e.code||e.key,i);document.a
 }
 if(e.key==='Enter'&&shown>=0&&(!e.target.closest('a,button')||(selected===shown&&e.target.closest('.row')===nav.children[shown].firstChild))){e.preventDefault();if(!e.repeat){let url=db[shown][14];if(url)window.open(url,'_blank','noopener');else openNotes(shown)}}
 })
+// Per room: horizontal bounds in the 512px tile, then upper/lower silhouette limits at 5% steps.
+const outlines=[[[15,479,[15,496],[15,496],[15,496],[15,496],[15,496],[15,496],[15,496],[15,496],[15,492],[15,488],[15,484],[15,480],[15,475],[19,471],[32,467],[44,464],[57,459],[70,455],[307,451],[408,447]],[17,477,[16,497],[16,497],[16,497],[16,497],[16,497],[16,497],[16,497],[16,497],[16,493],[16,489],[16,484],[16,480],[16,475],[23,470],[34,465],[46,460],[57,456],[69,451],[81,447],[405,442]]],[[11,479,[8,503],[8,503],[8,503],[8,503],[8,503],[8,503],[8,503],[8,503],[8,503],[8,503],[15,503],[25,495],[35,486],[45,477],[54,469],[63,460],[73,451],[82,443],[92,433],[392,425]],[12,483,[8,503],[8,503],[8,503],[8,503],[8,503],[8,503],[8,503],[8,503],[8,503],[8,503],[10,503],[19,503],[29,501],[38,490],[47,479],[49,467],[50,457],[70,446],[87,436],[390,424]]],[[21,444,[46,474],[46,474],[46,474],[46,474],[46,474],[46,474],[46,474],[46,474],[46,474],[50,474],[55,474],[60,474],[64,469],[69,455],[74,441],[79,428],[84,415],[89,402],[93,388],[98,375]],[20,444,[46,475],[46,475],[46,475],[46,475],[46,475],[46,475],[46,475],[46,475],[46,475],[50,475],[55,475],[60,475],[65,468],[70,455],[75,442],[79,429],[85,415],[89,402],[94,389],[99,376]]],[[10,447,[10,501],[10,501],[10,501],[10,501],[10,501],[10,501],[10,501],[10,501],[10,501],[10,501],[13,500],[19,491],[25,482],[31,473],[37,465],[43,456],[49,448],[55,439],[62,430],[68,422]],[12,450,[10,501],[10,501],[10,501],[10,501],[10,501],[10,501],[10,501],[10,501],[10,501],[10,501],[13,501],[19,496],[26,487],[32,478],[38,468],[44,459],[51,450],[57,441],[63,432],[69,423]]],[[8,447,[21,493],[21,493],[21,493],[21,493],[21,493],[21,493],[21,493],[21,493],[21,493],[21,493],[22,493],[30,485],[38,473],[46,462],[54,450],[62,439],[70,427],[78,415],[86,404],[94,392]],[7,450,[22,493],[22,493],[22,493],[22,493],[22,493],[22,493],[22,493],[22,493],[22,493],[22,493],[23,493],[31,488],[39,476],[47,464],[55,452],[63,440],[71,428],[79,415],[87,403],[95,391]]],[[26,448,[38,487],[38,487],[38,487],[38,487],[38,487],[38,487],[38,487],[38,487],[38,487],[38,487],[38,479],[40,471],[47,464],[56,456],[64,449],[72,442],[80,434],[88,427],[95,419],[104,412]],[24,451,[41,481],[41,481],[41,481],[41,481],[41,481],[41,481],[41,481],[41,481],[41,481],[41,481],[41,478],[43,470],[51,462],[59,454],[67,446],[75,438],[83,430],[91,423],[100,415],[108,407]]],[[27,451,[44,483],[44,483],[44,483],[44,483],[44,483],[44,483],[44,483],[44,483],[44,483],[45,483],[51,483],[58,483],[64,475],[70,464],[76,454],[82,443],[88,432],[94,422],[100,411],[107,400]],[25,458,[42,486],[42,486],[42,486],[42,486],[42,486],[42,486],[42,486],[42,486],[42,486],[45,486],[52,486],[59,486],[65,484],[72,473],[79,462],[86,451],[93,440],[100,429],[107,419],[114,408]]],[[21,464,[66,468],[66,468],[66,468],[66,468],[66,468],[66,468],[66,468],[66,468],[66,468],[67,468],[70,468],[73,466],[75,458],[79,449],[82,441],[85,433],[88,424],[91,416],[94,408],[97,400]],[21,464,[65,467],[65,467],[65,467],[65,467],[65,467],[65,467],[65,467],[65,467],[65,467],[67,467],[70,467],[73,463],[76,456],[79,448],[82,441],[85,433],[89,426],[92,418],[94,411],[98,404]]],[[10,444,[62,459],[62,459],[62,459],[62,459],[62,459],[62,459],[62,459],[62,459],[62,459],[62,459],[62,459],[67,455],[72,447],[77,437],[82,429],[87,420],[92,411],[96,403],[101,394],[104,385]],[10,444,[62,458],[62,458],[62,458],[62,458],[62,458],[62,458],[62,458],[62,458],[62,458],[62,458],[62,458],[67,458],[71,449],[76,440],[81,430],[86,421],[91,412],[96,403],[100,393],[104,383]]]]
+function fitRoom(index,right,width,center,limits,cap){
+ const [start,last,...bounds]=outlines[index][+right],span=last-start+1
+ const edge=right?'right':'left',pad=6
+ for(let w=Math.floor(cap);w>=16;w-=2){
+  const scale=w/span
+  let low=center-.24*w,high=center+.26*w
+  for(const [r,above] of limits){
+   const x=(right?width-r.right:r.left)-pad-5
+   if(x>=w)continue
+   const [a,b]=bounds[Math.max(0,Math.floor(20*x/w))]
+   if(above)low=Math.max(low,r.bottom+pad+(256-a)*scale)
+   else high=Math.min(high,r.top-pad+(255-b)*scale)
+  }
+  if(low<=high){
+   const cy=Math.max(low,Math.min(high,center))
+   return [w,'--w:'+w+'px;--tile:'+scale*512+'px;--offset:'+(-start*scale)+'px;--cy:'+(cy-center)+'px;'+edge+':5px']
+  }
+ }
+}
+function routeArt(i){
+ const line=(d,w=4,color='var(--accent)',dash='',cls='')=>`<path d="${d}" stroke="${color}" stroke-width="${w}" stroke-dasharray="${dash||'none'}" class="${cls}" style="--step:-${dash?dash.split(" ").reduce((a,b)=>a+Number(b),0):86}"/>`
+ const dots=(d,g=65)=>line(d,7,'#fff','1 '+g,'pulses')
+ const mirror=s=>s+'<g transform="translate(1000 0) scale(-1 1)">'+s+'</g>'
+ const straight='M0 36H1000',wave='M0 36C130 36 90 64 210 54S311 20 420 20H580C689 20 670 44 790 54S870 36 1000 36'
+ const trail='M0 36 Q85 -10 160 37T323 35Q400 0 510 30T680 36Q770 -10 845 36T1000 36'
+ const pulse='M0 36H86L105 27L126 45L147 7L173 72L194 24L208 36H435'
+ const points=(xs,fill)=>xs.map(x=>'<circle cx="'+x+'" cy="36" r="9" fill="'+fill+'" stroke="var(--accent)" stroke-width="4"/>').join('')
+ switch(i){
+ case 0:return mirror(line('M0 29H435M0 43H435',3)+line('M15 36H365',7,'#d8a04c','1 30','pulses')+points([90,281],'#ffda88'))
+ case 1:return line(straight,3)+mirror(line('M30 26V46M55 30V42M80 30V42M105 26V46M130 30V42M155 30V42M180 26V46M205 30V42M230 30V42M255 26V46M280 30V42M305 30V42M330 26V46',3)+points([105,255],'#fff7dd'))+dots(straight,149)
+ case 2:return mirror(line(pulse,6)+line(pulse,2,'#90dfbf'))+dots('M0 36H86L105 27L126 45L147 7L173 72L194 24L208 36H435',155)
+ case 3:return line(trail,3,'#754e89','5 10','pulses')+mirror([85,265].map((x,j)=>'<g transform="translate('+x+' '+(j?49:17)+') rotate(-14)"><rect x="-17" y="-12" width="34" height="24" rx="4" fill="#f5e6fa" stroke="#76528f" stroke-width="3"/>'+line('M-15 -9L0 2L15 -9',2)+'</g>').join(''))
+ case 4:return [14,25,36,47,58].map((v,j)=>line('M0 '+v+'H180L300 36H400',5,'var(--accent)',(8+j*4)+' 9','pulses')).join('')+line('M600 36H1000',8,'var(--accent)','30 14','pulses')
+ case 5:return mirror(Array.from({length:7},(_,n)=>'<g transform="translate('+(85+n*46)+' '+(n%2?51:24)+') rotate(70)" fill="#995448"><ellipse cy="4" rx="9" ry="7"/><circle cx="-9" cy="-5" r="3.5"/><circle cy="-9" r="4"/><circle cx="9" cy="-5" r="3.5"/></g>').join(''))
+ case 6:return line(wave,13)+line(wave,3,'#ffffff64')+dots(wave,42)
+ case 7:return mirror(line('M0 36H70V10H170V62H262V36H435',6,'#512528')+line('M0 36H70V10H170V62H262V36H435',4,'#ff885f','14 35','pulses'))
+ case 8:return mirror(line('M0 36L340 10M40 50L352 23M110 62L380 30',5)+line('M30 36L350 11',5,'#ffe6af','38 65','pulses')+line('M255 6L235 64M277 6L257 64',5,'#b0583e'))
+ }
+}
 const stage=document.createElement('div')
 stage.id='miniature';stage.setAttribute('aria-hidden','true')
 document.body.append(stage)
@@ -1275,16 +1322,34 @@ function drawMini(){
  size=Math.min(size,Math.max(copy.left-margin-1,(copy.top-y+.36*(copy.left-margin)-4)/.65))
  size=Math.min(size,(y-board.bottom+board.left*.5)*1.4,(copy.top-y+board.left*.4)*1.37,(W-rect(legends[8]).right-margin-3))
  }
+ let rooms
+ if(stacked&&size>=24){
+  rooms=outlines[i].map(([l,r,...bounds],j)=>{
+   const scale=(size-2)/Math.max(r-l+1,bounds[0][1]-bounds[0][0]+1)
+   const w=scale*(r-l+1)
+   return [w,'--w:'+w+'px;--tile:'+scale*512+'px;--offset:'+(-l*scale)+'px;--cy:0px;'+(j?'right':'left')+':'+(j?margin:Math.max(inset,margin))+'px']
+  })
+ }
+ if(!stacked){
+  const below=[copy,pic].map(r=>[r,false])
+  const limits=[[board,true],...legends.map(s=>[rect(s),true]),...below,[{left:0,right:W,top:H},false]]
+  const cap=Math.min(W*.218,H*.41)
+  rooms=[false,true].map(right=>fitRoom(i,right,W,y,limits,cap))
+  if(rooms.every(Boolean)){
+   size=Math.min(...rooms.map(d=>d[0]))
+   rooms=rooms.map((d,k)=>fitRoom(i,!!k,W,y,limits,Math.min(d[0],size*1.14)))
+  }else rooms=null
+ }
  size=Math.max(0,Math.floor(size))
  stage.hidden=size<14
  if(stage.hidden)return
  const cable=band>=30,large=band>=66
  stage.style.cssText='--inset:'+inset+'px;--room:'+size+'px;--accent:'+tone+';--gap:'+margin+'px;--band:'+band+'px;top:'+(y+scrollY)+'px'
  stage.style.setProperty('--pair','url("pair'+i+'.webp")')
- if(stage.dataset.current==i+'-'+large+'-'+cable&&stage.children.length)return
+ const layout=[i,large,cable,W,H,y,size,rooms].join('|');if(stage.dataset.layout===layout&&stage.children.length)return;stage.dataset.layout=layout
  stage.dataset.current=i+'-'+large+'-'+cable
- const path='M0 24 C85 24 75 70 184 51 S290 14 420 18 H580 C710 14 707 33 816 51 S915 24 1000 24'
- stage.innerHTML=(cable?`<div class="cord"><svg viewBox="0 0 1000 80" preserveAspectRatio="none"><path d="${path}" stroke="var(--accent)" stroke-width="13"/><path d="${path}" stroke="#ffffff48" stroke-width="4" transform="translate(0,-3)"/><path class="pulses" d="${path}" stroke="white" stroke-width="7" stroke-dasharray="1 42" stroke-linecap="round"/></svg><b>${caption}</b>${large?'<div>'+icons.split(' ').map(k=>'<svg viewBox="0 0 24 24"><path d="'+glyphs[k]+'"/></svg>').join('')+'</div>':''}</div>`:'')+'<div class="model"><i></i></div><div class="model right"><i></i></div>'
+ stage.innerHTML=(cable?`<div class="cord"><svg viewBox="0 0 1000 80" preserveAspectRatio="none">${routeArt(i)}</svg><b>${caption}</b>${large?'<div>'+icons.split(' ').map(k=>'<svg viewBox="0 0 24 24"><path d="'+glyphs[k]+'"/></svg>').join('')+'</div>':''}</div>`:'')+'<div class="model"><i></i></div><div class="model right"><i></i></div>'
+ if(rooms){stage.querySelectorAll('.model').forEach((el,j)=>{el.classList.add('fitted');el.style.cssText=rooms[j][1]})}
  }
  )}
 addEventListener('resize',drawMini)
