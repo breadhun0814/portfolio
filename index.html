@@ -678,7 +678,20 @@ body.keys .props{display:none}
 body.keys:after{content:none}
 body.keys:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:url("linen.webp") repeat 0 0/256px 256px;mix-blend-mode:luminosity;opacity:.245;mask-image:linear-gradient(180deg,#000 0%,#000c 15%,#000 35%,#000a 72%,#000c 90%,#000 100%)}
 @media(max-width:640px){body.keys:before{opacity:.21;background-size:224px 224px}}
-@media(forced-colors:active){body.keys:before{display:none}}</style><header><h1>이장훈<span>소프트웨어 개발자</span></h1><a class="tools" href="#list">목록 보기</a><a href="https://github.com/breadhun0814" target="_blank" rel="noopener">GitHub ↗</a><button id="audio" class="tools" aria-label="타건음"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9H6L12 4V20L6 15H2ZM16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg>타건음 켜짐</button><div class="palette" role="group" aria-label="배경 색상"><span>배경</span><button type="button" title="웜 그레이" data-tone="stone" aria-label="웜 그레이 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#e6e1da;--bottom:#c5bdb3"></button><button type="button" title="안개 블루" data-tone="sky" aria-label="안개 블루 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#d8e5f1;--bottom:#a1b8d3"></button><button type="button" title="라일락" data-tone="lilac" aria-label="라일락 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#e7dff1;--bottom:#c4b0d6"></button><button type="button" title="민트" data-tone="mint" aria-label="민트 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#d8e5dc;--bottom:#b4c8c0"></button></div></header><div class="props" aria-hidden="true"></div>
+@media(forced-colors:active){body.keys:before{display:none}}</style><style>html:has(body.keys[data-desk="olive"]){background:#393e22}
+/* Olive woven mat */
+body.keys[data-desk="olive"]{background:radial-gradient(ellipse at 28% 9%,var(--light),transparent 72%),linear-gradient(135deg,var(--mid),var(--shade))}
+body.keys[data-desk="olive"]:before{background-size:328px 328px;mix-blend-mode:overlay;opacity:.55;mask-image:linear-gradient(#000d,#000 36%,#000d 54%,#000a 75%,#000f)}
+.keys[data-desk="olive"] :is(header,h1,.guide,.hint h2,.hint p,.hint .mousehelp,.hint .touchhelp,aside .line,aside h2,aside p,.sound-credit:not([open])){color:#fffbed;text-shadow:0 1px 3px #15190785}
+.keys[data-desk="olive"] .guide kbd{text-shadow:none}
+.keys[data-desk="olive"] .palette button[aria-pressed=true]:before{outline-color:#f8f6e4}
+.keys[data-desk="olive"] .palette button:before{border:1px solid #fbf7e180}
+.keys[data-desk="olive"] aside .links button{box-shadow:0 2px #131d12,inset 0 0 0 1px #eeeaca63}
+@media(min-width:891px) and (orientation:landscape),(min-width:1051px),(max-height:530px) and (orientation:landscape){
+ .keys[data-desk="olive"] nav .entry .row strong{color:#fffbec;text-shadow:0 1px 3px #131707}
+}
+@media(max-width:640px){body.keys[data-desk="olive"]:before{background-size:276px 276px;opacity:.55}}
+@media(forced-colors:active){body.keys[data-desk="olive"] :is(header,h1,.guide,.hint h2,aside .line,aside h2,aside p,nav .entry .row strong){text-shadow:none}}</style><header><h1>이장훈<span>소프트웨어 개발자</span></h1><a class="tools" href="#list">목록 보기</a><a href="https://github.com/breadhun0814" target="_blank" rel="noopener">GitHub ↗</a><button id="audio" class="tools" aria-label="타건음"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9H6L12 4V20L6 15H2ZM16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg>타건음 켜짐</button><div class="palette" role="group" aria-label="배경 색상"><span>배경</span><button type="button" title="올리브" data-tone="olive" aria-label="올리브 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#85885a;--bottom:#44492d"></button><button type="button" title="안개 블루" data-tone="sky" aria-label="안개 블루 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#d8e5f1;--bottom:#a1b8d3"></button><button type="button" title="라일락" data-tone="lilac" aria-label="라일락 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#e7dff1;--bottom:#c4b0d6"></button><button type="button" title="민트" data-tone="mint" aria-label="민트 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#d8e5dc;--bottom:#b4c8c0"></button></div></header><div class="props" aria-hidden="true"></div>
 <main><div><div class="line">작업 목록 <small>01 — 09</small><a id="mode" href="#keyboard">키보드 보기 ↗</a></div><div class="guide" role="group" aria-label="키보드 단축키"><span><kbd>1~9</kbd> 프로젝트 선택</span><span><kbd>←</kbd><kbd>→</kbd> 프로젝트 이동</span><span><kbd>Enter</kbd> 프로젝트 링크 열기</span><span><kbd>Esc</kbd> 선택 해제</span></div><svg class="wire" aria-hidden="true" viewBox="0 0 440 185" preserveAspectRatio="xMinYMax meet"><defs>
 <linearGradient id="satin" ><stop offset="0%" stop-color="#514b42"/><stop offset="4%" stop-color="#918880"/><stop offset="12%" stop-color="#dbd7ce"/><stop offset="21%" stop-color="#faf9f3"/><stop offset="32%" stop-color="#bebbb3"/><stop offset="36%" stop-color="#f2eee7"/><stop offset="52%" stop-color="#c6c1b8"/><stop offset="68%" stop-color="#8c8882"/><stop offset="86%" stop-color="#5c574e"/><stop offset="92%" stop-color="#9b968d"/><stop offset="100%" stop-color="#5e5951"/></linearGradient>
 <linearGradient id="rubber" ><stop offset="0%" stop-color="#625b50"/><stop offset="10%" stop-color="#a89e8e"/><stop offset="27%" stop-color="#e9e1d5"/><stop offset="43%" stop-color="#ded4c1"/><stop offset="67%" stop-color="#b9af9e"/><stop offset="90%" stop-color="#817667"/><stop offset="100%" stop-color="#564f45"/></linearGradient>
@@ -909,14 +922,15 @@ window.addEventListener('keyup',e=>release(e.code||e.key))
 for(const t of ['pointerup','pointercancel'])window.addEventListener(t,e=>release(e.pointerId))
 window.addEventListener('blur',()=>{held.clear();nav.querySelectorAll('.down').forEach(b=>b.classList.remove('down'))})
 
-const deskColors=[["stone","웜 그레이","#eeeee6","#d9dbcf","#b5b9aa"],["sky","안개 블루","#f0f5fe","#d8e5f1","#a1b8d3"],["lilac","라일락","#fbf3fe","#e7dff1","#c4b0d6"],["mint","민트","#eaf2e9","#d8e5dc","#b4c8c0"]]
+const deskColors=[["olive","올리브","#60623e","#4c5032","#353b23"],["sky","안개 블루","#f0f5fe","#d8e5f1","#a1b8d3"],["lilac","라일락","#fbf3fe","#e7dff1","#c4b0d6"],["mint","민트","#eaf2e9","#d8e5dc","#b4c8c0"]]
 function chooseDesk(name){
  const [id,label,light,mid,shade]=deskColors.find(a=>a[0]===name)||deskColors[0]
+ document.body.dataset.desk=id
  for(const [key,c] of Object.entries({light,mid,shade})) document.body.style.setProperty('--'+key,c)
  document.querySelectorAll('.palette button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tone===id))
  try{localStorage.setItem('portfolio.desk',id)}catch{}
 }
-let savedDesk='stone'
+let savedDesk='olive'
 try{savedDesk=localStorage.getItem('portfolio.desk')||savedDesk}catch{}
 chooseDesk(savedDesk)
 let swipe=null,cancelTap=0
