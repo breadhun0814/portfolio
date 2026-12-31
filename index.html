@@ -313,6 +313,30 @@ main .links a:active,#notes .plate .links a:active{transform:translateY(2px);box
 @media(max-width:1050px){main .links a,main .links button,#notes .plate .links a{font-size:13px;padding:8px 10px}main .links{gap:8px}}
 @media(max-width:372px){main .links a,main .links button{font-size:12px;padding-inline:7px}main .links{gap:6px}}
 .shot3-0{background:#d5c9e3}
+
+/* Keep full project names centered inside each key's label area. */
+.keys nav .entry .row strong{
+ display:flex;align-items:center;justify-content:center;
+ left:0;width:100%;line-height:1.35;white-space:nowrap;
+ font-weight:700;letter-spacing:-.045em;-webkit-text-stroke:0;
+ color:#1b211e;text-decoration:none;word-break:keep-all;
+}
+.keys nav .entry .row strong:after{display:none}
+.keys nav .entry .row strong span{display:block;flex:none;transform-origin:center;white-space:nowrap}
+.keys nav .entry .row.on strong span{box-shadow:0 2px 0 currentColor}
+.keys .hint,.keys .line,.keys aside p{text-wrap:pretty;overflow-wrap:break-word}
+.keys .hint{text-wrap:balance}
+@media(max-width:640px){
+ .keys nav .entry .row strong{font-size:clamp(11px,3.28cqw,16px)}
+ .keys nav .entry:nth-child(7) .row strong{font-size:clamp(11px,3.07cqw,15px)}
+}
+@media(max-height:530px) and (orientation:landscape) and (min-width:641px){
+ .keys nav .entry .row strong{font-size:clamp(11px,1.67cqw,16px)}
+ .keys nav .entry:nth-child(7) .row strong{font-size:clamp(11px,1.49cqw,15px)}
+}
+@media(max-height:530px) and (orientation:landscape) and (max-width:640px){
+ .keys nav .entry .row strong,.keys nav .entry:nth-child(7) .row strong{font-size:clamp(11px,2.5cqw,16px)}
+}
 </style>
 <header><h1>이장훈<span>소프트웨어 개발자</span></h1><a class="tools" href="#list">목록 보기</a><a href="https://github.com/breadhun0814" target="_blank" rel="noopener">GitHub ↗</a><button id="audio" class="tools" aria-label="타건음"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9H6L12 4V20L6 15H2ZM16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg>타건음 켜짐</button><div class="palette" role="group" aria-label="배경 색상"><span>배경</span><button type="button" title="웜 그레이" data-tone="stone" aria-label="웜 그레이 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#e6e1da;--bottom:#c5bdb3"></button><button type="button" title="안개 블루" data-tone="sky" aria-label="안개 블루 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#d8e5f1;--bottom:#a1b8d3"></button><button type="button" title="라일락" data-tone="lilac" aria-label="라일락 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#e7dff1;--bottom:#c4b0d6"></button><button type="button" title="민트" data-tone="mint" aria-label="민트 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#d8e5dc;--bottom:#b4c8c0"></button></div></header><div class="props" aria-hidden="true"></div>
 <main><div><div class="line">작업 목록 <small>01 — 08</small><a id="mode" href="#keyboard">키보드 보기 ↗</a></div><div class="guide" role="group" aria-label="키보드 단축키"><span><kbd>1~8</kbd> 프로젝트 선택</span><span><kbd>←</kbd><kbd>→</kbd> 프로젝트 이동</span><span><kbd>Enter</kbd> 프로젝트 링크 열기</span><span><kbd>Esc</kbd> 선택 해제</span></div><svg class="wire" aria-hidden="true" viewBox="0 0 440 185"><defs><linearGradient id="jack"><stop stop-color="#655c4e"/><stop offset=".28" stop-color="#fffef2"/><stop offset=".58" stop-color="#c2b9a7"/><stop offset=".92" stop-color="#776b5b"/><stop offset="1" stop-color="#c1b8ab"/></linearGradient><linearGradient id="coil" x2=".18" y2="1"><stop stop-color="#9f927b"/><stop offset=".18" stop-color="#fffced"/><stop offset=".48" stop-color="#f0ebdb"/><stop offset=".86" stop-color="#a89e87"/><stop offset="1" stop-color="#766b56"/></linearGradient><g id="loop"><path d="M8 81C-10 68 8 6 33 15C55 23 41 94 8 81" stroke="#766956" stroke-width="18"/><path d="M8 81C-10 68 8 6 33 15C55 23 41 94 8 81" stroke="url(#coil)" stroke-width="16"/><path d="M8 81C-10 68 8 6 33 15C55 23 41 94 8 81" stroke="#57483320" stroke-width="16" stroke-dasharray="1 2"/></g></defs><g fill="none"><path d="M30 168V119Q30 49 102 49H440" stroke="#93846b" stroke-width="20"/><path d="M29 168V118Q29 48 102 48H440" stroke="#e7dfcb" stroke-width="17"/><path d="M25 168V118Q25 44 102 44H440" stroke="#fff9ed" stroke-width="5"/><use href="#loop" x="94"/><use href="#loop" x="114"/><use href="#loop" x="134"/><use href="#loop" x="154"/><use href="#loop" x="174"/><use href="#loop" x="194"/><use href="#loop" x="214"/><use href="#loop" x="234"/><use href="#loop" x="254"/><use href="#loop" x="274"/><use href="#loop" x="294"/><use href="#loop" x="314"/><use href="#loop" x="334"/><use href="#loop" x="354"/><use href="#loop" x="374"/><use href="#loop" x="394"/><use href="#loop" x="414"/><use href="#loop" x="434"/></g><rect x="16" y="125" width="28" height="60" rx="5" fill="url(#jack)"/><path d="M16 132H44M16 136H44M16 140H44" stroke="#55483f" opacity=".6"/><rect x="9" y="158" width="42" height="28" rx="4" fill="url(#jack)"/></svg><nav aria-label="프로젝트"></nav><div class="rig" style="display:contents" aria-hidden="true"><b class="bolt"></b><b class="bolt"></b><b class="bolt"></b><b class="bolt"></b></div></div><p class="hint"><span class="mousehelp">마우스를 올리면 미리 보고, 클릭하거나 터치하면 선택할 수 있어요.</span><span class="touchhelp">키캡을 눌러 작업을 열고 사진을 넘겨 보세요.</span></p><aside></aside><details class="sound-credit"><summary>타건음 출처</summary>Keyboard sounds from Mechvibes (<a href="https://mechvibes.com">https://mechvibes.com</a>)<br>© Hai Nguyen · <a href="https://github.com/hainguyents13/mechvibes/tree/main/soundpacks/keyboard/eg-oreo">EG Oreo</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>숫자 키 녹음을 잘라 음높이와 음량, 고음을 조정했습니다.</details></main>
@@ -408,7 +432,7 @@ side.innerHTML='<div><div class="line">'+(pad(i)+'　'+db[i][0]+' · '+db[i][1]+
 }else if(mobile.matches){side.innerHTML='';if(i>=0)nav.children[i].insertAdjacentHTML('beforeend','<section>'+content(i)+'</section>')}
 else side.innerHTML=i<0?q('#intro').innerHTML:'<div class="line">'+db[i][0]+'<small>'+pad(i)+' / 08</small></div>'+content(i)
 }
-db.forEach((d,i)=>{let el=document.createElement('div');el.className='entry';el.innerHTML='<button class="row" style="--tone:'+colors[i]+'"><span class="cap"><span class="num">'+(keys?i+1:pad(i))+'</span><svg aria-hidden="true" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[i]+'"/></svg></span><i></i><strong>'+d[0]+'</strong><span class="kind">'+d[1]+'</span><em>+</em></button>';nav.append(el);let b=el.firstChild
+db.forEach((d,i)=>{let el=document.createElement('div');el.className='entry';el.innerHTML='<button class="row" style="--tone:'+colors[i]+'"><span class="cap"><span class="num">'+(keys?i+1:pad(i))+'</span><svg aria-hidden="true" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[i]+'"/></svg></span><i></i><strong><span>'+d[0]+'</span></strong><span class="kind">'+d[1]+'</span><em>+</em></button>';nav.append(el);let b=el.firstChild
 b.onpointerenter=e=>{if(e.pointerType==='mouse'&&selected<0&&!mobile.matches&&shown!==i)show(i)}
 b.onfocus=()=>{if(selected<0&&!mobile.matches&&shown!==i)show(i)}
 b.onclick=()=>{selected=selected===i&&shown===i?-1:i;show(selected);if(selected>=0)reveal(b)}
@@ -511,10 +535,23 @@ document.addEventListener('touchend',e=>{
  cancelTap=performance.now()+280;flip(s.area,dx<0?1:-1)
 },{passive:false})
 document.addEventListener('click',e=>{if(performance.now()<cancelTap&&e.target.closest('.monitor .display,.viewport button')){e.preventDefault();e.stopPropagation()}},true)
+// A fallback font may be wider than the one used during first layout.
+const legends=[...nav.querySelectorAll('.row strong span')]
+function fitLegends(){
+ if(!keys)return
+ const scales=legends.map(s=>Math.min(1,(s.parentElement.clientWidth-2)/(s.offsetWidth||1)))
+ legends.forEach((s,i)=>s.style.transform=scales[i]<1?'scaleX('+scales[i]+')':'')
+}
+if('ResizeObserver' in window){
+ const fitObserver=new ResizeObserver(fitLegends)
+ legends.forEach(s=>{fitObserver.observe(s);fitObserver.observe(s.parentElement)})
+}else window.addEventListener('resize',fitLegends)
+document.fonts?.ready.then(fitLegends)
 function changeMode(){
 keys=location.hash!=='#list';document.body.classList.toggle('keys',keys)
 q('#mode').href=keys?'#list':'#keyboard';q('#mode').textContent=keys?'목록 보기 ↗':'키보드 보기 ↗'
 nav.querySelectorAll('.row').forEach((b,i)=>{b.style.setProperty('--tone',keys?tones[i]:colors[i]);b.querySelector('.num').textContent=keys?i+1:pad(i)})
+if(keys)fitLegends();else legends.forEach(s=>s.style.transform='')
 show(selected)
 }
 function reveal(button){
