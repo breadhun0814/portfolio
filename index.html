@@ -720,6 +720,28 @@ body.keys[data-desk="olive"]:before{background-size:328px 328px;mix-blend-mode:o
 }
 .keys nav .row .cap{border-radius:19% 19% 7% 7% / 27% 27% 8% 8%}
 .keys nav .row .cap:before{box-shadow:inset 0 2px 2px #fffdf5,inset 1px -1px 4px #f3e4d1,inset 0 -3px 4px #b0987433,0 2px 3px #f3e3cf77,0 5px 7px #644b2829}
+</style><style>/* Original A row. Only activate once the lossless sheet is loaded. */
+.keys nav.originals .entry:nth-child(4){--pos:1.36%}
+.keys nav.originals .entry:nth-child(5){--pos:51%}
+.keys nav.originals .entry:nth-child(6){--pos:99.85%}
+.keys nav.originals .entry:nth-child(n+4):nth-child(-n+6) .row .cap{
+ background:transparent;--depth:0 2px 3px #150f09c9;
+}
+.keys nav.originals .entry:nth-child(n+4):nth-child(-n+6) .row .cap:before{
+ inset:0;transform:none;border-radius:0;box-shadow:none;
+ background:url("originalA.png") var(--pos) 38.46%/308.52% 109.32% no-repeat;
+ clip-path:polygon(0 96%,.6% 23%,1.4% 19%,3% 16%,13.5% 3.8%,16% 1.7%,18% .6%,21% .4%,34% 1.4%,50% 1.9%,69% 1.3%,81% .3%,84% .6%,86% 1.9%,88% 4.3%,97% 16%,99% 20%,100% 24%,100% 97%,99% 99%,97% 100%,3% 100%,1% 99%);
+}
+.keys nav.originals .entry:nth-child(n+4):nth-child(-n+6) .row .cap:after{content:none}
+.keys nav.originals .entry:nth-child(n+4):nth-child(-n+6) .cap :is(.art,.num){opacity:0}
+
+@media(min-height:651px),(max-width:640px) and (orientation:portrait),(min-width:891px),(max-height:530px){
+ .keys nav .entry:nth-child(n) .row{aspect-ratio:1.17}
+}
+.keys nav.originals .row .cap{background:linear-gradient(90deg,#69554166,transparent 9% 91%,#69554166),linear-gradient(#ad9780 0%,#ddc9b2 68%,#c6ac8c 82%,#b19575 100%);border-radius:21% 21% 4% 4% / 30% 30% 5% 5%}
+.keys nav.originals .row .cap:before{inset:0 11% 24%;transform:perspective(95cqw) rotateX(8deg);border-radius:10% 10% 14% 14%}
+.keys nav.originals .row .cap .num{top:77%;font-size:clamp(9px,12.5cqw,18px)}
+.keys nav.originals .row .cap:after{opacity:.32}
 </style><header><h1>이장훈<span>소프트웨어 개발자</span></h1><a class="tools" href="#list">목록 보기</a><a href="https://github.com/breadhun0814" target="_blank" rel="noopener">GitHub ↗</a><button id="audio" class="tools" aria-label="타건음"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9H6L12 4V20L6 15H2ZM16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg>타건음 켜짐</button><div class="palette" role="group" aria-label="배경 색상"><span>배경</span><button type="button" title="올리브" data-tone="olive" aria-label="올리브 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#85885a;--bottom:#44492d"></button><button type="button" title="안개 블루" data-tone="sky" aria-label="안개 블루 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#d8e5f1;--bottom:#a1b8d3"></button><button type="button" title="라일락" data-tone="lilac" aria-label="라일락 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#e7dff1;--bottom:#c4b0d6"></button><button type="button" title="민트" data-tone="mint" aria-label="민트 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#d8e5dc;--bottom:#b4c8c0"></button></div></header><div class="props" aria-hidden="true"></div>
 <main><div><div class="line">작업 목록 <small>01 — 09</small><a id="mode" href="#keyboard">키보드 보기 ↗</a></div><div class="guide" role="group" aria-label="키보드 단축키"><span><kbd>1~9</kbd> 프로젝트 선택</span><span><kbd>←</kbd><kbd>→</kbd> 프로젝트 이동</span><span><kbd>Enter</kbd> 프로젝트 링크 열기</span><span><kbd>Esc</kbd> 선택 해제</span></div><svg class="wire" aria-hidden="true" viewBox="0 0 440 185" preserveAspectRatio="xMinYMax meet"><defs>
 <linearGradient id="satin" ><stop offset="0%" stop-color="#514b42"/><stop offset="4%" stop-color="#918880"/><stop offset="12%" stop-color="#dbd7ce"/><stop offset="21%" stop-color="#faf9f3"/><stop offset="32%" stop-color="#bebbb3"/><stop offset="36%" stop-color="#f2eee7"/><stop offset="52%" stop-color="#c6c1b8"/><stop offset="68%" stop-color="#8c8882"/><stop offset="86%" stop-color="#5c574e"/><stop offset="92%" stop-color="#9b968d"/><stop offset="100%" stop-color="#5e5951"/></linearGradient>
@@ -1152,6 +1174,9 @@ nav.querySelectorAll('.row').forEach(b=>b.addEventListener('pointerenter',()=>pe
 document.addEventListener('visibilitychange',paintPet)
 window.addEventListener('resize',paintPet)
 
+const originalCaps=new Image()
+originalCaps.onload=()=>nav.classList.add('originals')
+originalCaps.src='originalA.png'
 window.onhashchange=changeMode;mobile.onchange=()=>{if(!keys)show(selected)}
 
 document.addEventListener('keydown',e=>{
