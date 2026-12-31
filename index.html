@@ -337,9 +337,260 @@ main .links a:active,#notes .plate .links a:active{transform:translateY(2px);box
 @media(max-height:530px) and (orientation:landscape) and (max-width:640px){
  .keys nav .entry .row strong,.keys nav .entry:nth-child(7) .row strong{font-size:clamp(11px,2.5cqw,16px)}
 }
+
+/* Keep navigation fixed in the composition, with the remaining space for the project. */
+.keys{--head:clamp(72px,11dvh,136px);--help:clamp(58px,9dvh,110px);--page:min(92vw,1480px,151dvh);--tail:clamp(24px,4dvh,44px);--space:clamp(12px,2.4dvh,34px)}
+.keys header,.keys main{width:var(--page);margin:0 auto}
+.keys header{height:var(--head);padding:env(safe-area-inset-top) 0 0;gap:min(2.2vw,32px)}
+.keys h1{font-size:clamp(40px,min(5.5vw,7.6dvh),100px)}
+.keys main{height:calc(100dvh - var(--head) - env(safe-area-inset-bottom));display:flex;flex-direction:column;padding:var(--help) 0 0}
+.keys main>div:first-child{flex:none}
+.keys .guide{bottom:calc(100% + var(--help)*.31);font-size:clamp(12px,1.2cqw,18px)}
+.keys .wire{width:min(30cqw,34dvh);left:83%}
+.keys nav{padding-block:2.7cqw 3.2cqw}
+.keys nav:before{inset-block:2.4cqw 2.86cqw}
+.keys nav .entry .row strong{top:calc(100% + 6.9cqw)}
+.keys aside,.keys main .hint{flex:1 0 auto;margin:calc(9cqw + var(--space)) 0 0;align-items:center;padding:0 0 8px;min-width:0}
+.keys aside{display:grid;grid-template-columns:1fr 1.03fr;gap:4%}
+.keys aside:empty{display:none}
+.keys aside .line{margin-bottom:6px}
+.keys aside .line button{min-height:32px}
+.keys aside h2{font-size:clamp(20px,2.05cqw,34px);margin-bottom:9px;line-height:1.25}
+.keys aside p{font-size:clamp(14px,1.24cqw,18px);line-height:1.65}
+.keys aside .links{margin-top:clamp(10px,1.6vh,22px)}
+.keys aside figure.monitor{max-width:min(100%,calc(57dvh + 7vw));justify-self:center;margin:0}
+.keys .sound-credit{flex:none;margin:0 auto;height:var(--tail);line-height:var(--tail)}
+.keys .sound-credit summary{padding:0}
+.keys .sound-credit[open]{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:min(94%,500px);background:#fffcf4;height:auto;line-height:1.65;z-index:10;box-shadow:0 10px 32px #0003;border-radius:12px;padding:12px 16px}
+.keys .sound-credit[open] summary{font-weight:bold;padding:4px}
+.keys main .hint{display:flex;justify-content:center;gap:5cqw;text-align:left;color:#333933}
+.keys main:has(aside:not(:empty)) .hint{display:none}
+.hint .scene{width:min(30cqw,42dvh);flex:none}
+.hint h2{margin:0 0 8px;font-size:clamp(22px,2.2cqw,36px);color:#1c241e}
+.hint p{max-width:29em;font-size:clamp(14px,1.27cqw,19px)}
+.hint .mousehelp,.hint .touchhelp{font-size:clamp(13px,1.13cqw,17px);color:#434d47}
+.hint p+div{margin-top:14px}
+.shortCopy{display:none}
+@media(max-width:890px) and (min-height:531px),(max-width:1050px) and (orientation:portrait){
+ .keys{--page:min(92vw,75dvh);--head:clamp(70px,10dvh,118px);--help:clamp(88px,11dvh,150px)}
+ .keys .wire{width:38cqw;left:80%}
+ .keys .guide{font-size:clamp(12px,2.14cqw,18px);bottom:calc(100% + var(--help)*.22);row-gap:14px}
+ .keys nav{padding-block:4cqw 9cqw;row-gap:9cqw}
+ .keys nav .entry .row strong{top:calc(100% + 2.5cqw)}
+ .keys .row{aspect-ratio:1.19}
+ .keys aside,.keys main .hint{margin-top:3.8cqw}
+ .keys .hint .scene{width:min(42cqw,32dvh)}
+ .keys aside .links{gap:7px}
+ .keys aside .links>*{padding:8px;min-height:36px;font-size:13px}
+ .keys aside figure.monitor{padding:8px}
+ .keys aside .console b{display:none}
+ .keys aside .console{font-size:12px;gap:5px}
+ .keys aside .console button{padding-inline:6px}
+}
+@media(min-width:641px) and (max-width:890px) and (max-height:900px) and (min-height:531px){
+ .keys{--page:min(90vw,110dvh);--head:10dvh;--help:14dvh}
+ .keys .guide{display:flex;font-size:clamp(10px,1.94cqw,14px);gap:2cqw}
+ .keys .wire{left:88%;width:28cqw}
+ .keys nav{padding-block:2.6cqw 6.8cqw;row-gap:6.8cqw}
+ .keys .row{aspect-ratio:1.57}
+ .keys .cap svg{width:34%;left:33%}
+ .keys .num{font-size:2.3cqw}
+ .keys nav .entry .row strong{top:calc(100% + 1.92cqw);font-size:2.24cqw}
+ .keys aside,.keys main .hint{margin-top:2.7cqw}
+ .keys aside .line{margin:0}
+ .keys aside h2{font-size:18px}
+ .keys aside p{font-size:13px}
+}
+@media(max-width:640px) and (orientation:portrait){
+ .keys{--head:clamp(80px,12dvh,113px);--page:min(92vw,58dvh);--help:clamp(80px,11dvh,122px);--tail:26px}
+ .keys header{gap:1px 12px;align-content:center}
+ .keys h1{font-size:clamp(32px,5.25dvh,50px)}
+ .keys header a,.keys header .tools{min-height:36px}
+ .keys main{padding-top:var(--help)}
+ .keys .guide{font-size:clamp(11px,3.32cqw,15px);column-gap:3.3cqw;row-gap:12px}
+ .keys .wire{width:38cqw;left:90%}
+ .keys .row{aspect-ratio:1.01}
+ .keys nav{padding-block:4.1cqw 10.1cqw;row-gap:10.2cqw}
+ .keys aside{display:flex;justify-content:space-evenly;align-items:stretch;gap:10px;flex:1 0 auto}
+ .keys aside figure.monitor{max-width:min(100%,calc(47dvh - 22px));align-self:center;padding:7px 8px 6px}
+ .keys .console{padding-top:6px}
+ .keys .console button{min-height:34px}
+ .keys aside .line{margin:0 0 2px;font-size:13px}
+ .keys aside .line button{min-height:28px}
+ .keys aside h2{font-size:clamp(18px,5.2cqw,24px);margin-bottom:5px}
+ .keys aside p{font-size:clamp(13px,3.8cqw,16px);line-height:1.48}
+ .keys aside .links{margin-top:9px;gap:7px}
+ .keys aside .links>*{font-size:clamp(12px,3.55cqw,15px);padding:7px 9px;min-height:37px}
+ .keys:has(aside:not(:empty)){--help:12px}
+ .keys:has(aside:not(:empty)) .guide,.keys:has(aside:not(:empty)) .wire{display:none}
+ .keys main .hint{flex-direction:column-reverse;text-align:center;gap:2.6dvh}
+ .keys main .hint .scene{width:min(70cqw,34dvh)}
+ .keys .hint h2{font-size:clamp(20px,5.8cqw,27px)}
+ .hint p+div{margin-top:8px}
+}
+
+@media(max-height:700px),(max-width:640px) and (max-aspect-ratio:2/3) and (max-height:795px),(max-width:640px) and (min-aspect-ratio:1/2){
+ .keys aside .shortCopy{display:block}
+ .keys aside .longCopy{display:none}
+}
+@media(max-height:710px) and (orientation:portrait){
+ .keys{--head:78px;--tail:22px;--page:min(92vw,55dvh)}
+ .keys aside .line{font-size:12px}
+ .keys aside .links>*{padding:5px 7px;min-height:32px}
+ .keys aside figure.monitor{max-width:40dvh}
+ .keys .hint p{display:none}
+}
+@media(orientation:landscape) and (max-height:530px){
+ .keys{--head:13dvh;--help:13dvh;--tail:5dvh;--page:min(92vw,183dvh)}
+ .keys header{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:2vw}
+ .keys h1{width:auto;font-size:8.5dvh}
+ .keys header .tools,.keys header a{font-size:12px;min-height:32px}
+ .keys .palette button{height:32px;width:28px}
+ .keys .palette button:before{width:16px}
+ .keys .guide{display:flex;gap:1.8cqw;font-size:clamp(9px,1.7cqw,13px);bottom:calc(100% + 3.2dvh)}
+ .keys nav{padding-block:1.65cqw 1.96cqw;grid-template-columns:repeat(8,1fr)}
+ .keys nav:before{inset-block:1.4cqw 1.7cqw}
+ .keys nav .entry .row strong{top:calc(100% + 4.5cqw);font-size:clamp(10px,1.75cqw,13px)}
+ .keys .row{aspect-ratio:1.22}
+ .keys .cap svg{width:42%;left:29%}
+ .keys .num{font-size:1.5cqw}
+ .keys .wire{width:22cqw;left:88%}
+ .keys aside,.keys main .hint{margin-top:6.65cqw;gap:3cqw;padding-bottom:2px}
+ .keys aside{display:grid;grid-template-columns:1fr 39%;align-items:center}
+ .keys aside .line{margin:0;font-size:11px}
+ .keys aside .line button{min-height:20px}
+ .keys aside h2{font-size:clamp(15px,2.35cqw,21px);margin:2px 0}
+ .keys aside p{font-size:12px;line-height:1.4}
+ .keys aside .links{gap:6px;margin-top:6px}
+ .keys aside .links>*{min-height:29px;font-size:11px;padding:5px 8px}
+ .keys aside figure.monitor{max-width:48dvh;padding:4px;border-radius:9px;box-shadow:0 2px 0 #8a806c}
+ .keys aside .console{padding:3px 0 0;justify-content:center}
+ .keys aside .console .piclabel,.keys aside .console b{display:none}
+ .keys aside .console button{min-height:22px;font-size:11px;padding:2px 6px}
+ .keys .hint h2{font-size:18px}
+ .keys .hint p{display:none}
+ .keys .hint p+div{margin-top:0}
+ .keys .sound-credit{font-size:10px}
+}
+
+.keys main{gap:0}
+.keys main>div:first-child{min-width:0}
+.keys .hint .scene{width:min(29cqw,37dvh)}
+.keys .hint .scene .cat{background-image:url(idle-moru.png)}
+@media(min-width:891px) and (min-height:531px){
+.keys aside figure.monitor{max-width:min(100%,calc(56dvh - 75px));padding:9px}
+.keys aside .console{padding-top:7px}
+.keys aside .console button{min-height:28px}
+.keys aside .line{margin-bottom:1px}
+.keys aside .links{margin-top:10px}
+.keys aside .links>*{min-height:38px;padding:8px 11px}
+.keys aside h2{font-size:clamp(19px,2cqw,30px)}
+}
+@media(max-width:640px) and (orientation:portrait){
+ .keys main .hint .scene{width:min(61cqw,26dvh)}
+ .keys main .hint{gap:1.6dvh}
+ .keys aside figure.monitor{max-width:min(100%,calc(46dvh - 52px))}
+ .keys main .hint p{display:none}
+ .keys .hint p+div{margin-top:4px}
+}
+@media(max-width:640px) and (max-height:750px) and (orientation:portrait){
+ .keys .row{aspect-ratio:1.24}
+ .keys .cap svg{width:48%;left:26%}
+ .keys nav{padding-block:3cqw 9cqw;row-gap:9cqw}
+ .keys aside{gap:7px;margin-top:12px}
+ .keys aside figure.monitor{max-width:38dvh;padding:5px}
+ .keys aside .console{padding-top:4px}
+ .keys .console .piclabel{display:none}
+ .keys .console{justify-content:center}
+ .keys aside .line{min-height:22px;margin:0}
+ .keys aside .line button{min-height:22px}
+ .keys .console button{min-height:29px}
+ .keys aside h2{margin-bottom:3px}
+ .keys aside .links{margin-top:5px}
+ .keys aside p{font-size:13px;line-height:1.38}
+ .keys .hint .scene{width:24dvh}
+}
+
+@media(min-width:891px) and (min-height:531px) and (orientation:landscape){
+ .keys{--page:min(92vw,1480px,145dvh);--tail:24px;--space:1.8dvh}
+ .keys aside figure.monitor{max-width:min(100%,calc(51dvh - 66px))}
+ .keys aside .console .piclabel{font-size:12px}
+ .keys aside .console b{display:none}
+ .keys aside .console button{padding-inline:6px}
+ .keys aside .console{gap:6px}
+ .keys .wire{width:45cqw;height:14cqw;left:82%}
+}
+@media(min-height:531px) and (max-height:650px) and (orientation:landscape){
+ .keys{--head:10dvh;--help:10dvh;--page:min(92vw,145dvh);--tail:20px;--space:9px}
+ .keys header{gap:1.5vw}
+ .keys .guide{font-size:12px}
+ .keys .hint .scene{width:30dvh}
+ .keys .hint h2{font-size:19px}
+ .keys .hint p{display:none}
+ .keys aside .console .piclabel,.keys aside .console b{display:none}
+ .keys aside .console{justify-content:center;gap:4px;padding:4px 0 0}
+ .keys aside .console button{min-height:26px;padding:2px 6px}
+ .keys aside figure.monitor{max-width:min(100%,43dvh);padding:5px}
+ .keys aside .line,.keys aside h2,.keys aside p{margin:0}
+ .keys aside .line button{min-height:24px}
+ .keys aside p{line-height:1.38;font-size:13px}
+ .keys aside h2{font-size:17px;margin-bottom:4px}
+ .keys aside .links>*{min-height:32px;font-size:12px;padding:6px 8px}
+ .keys aside .links{margin-top:6px}
+}
+@media(min-height:531px) and (max-height:650px) and (max-width:890px) and (orientation:landscape){
+ .keys{--page:min(92vw,99dvh)}
+ .keys .guide{font-size:10px;gap:1.45cqw}
+ .keys .wire{left:92%}
+ .keys .palette button{width:28px}
+ .keys h1{font-size:33px}
+ .keys header .tools,.keys header a{font-size:12px}
+ .keys nav{padding-block:2cqw 5.4cqw;row-gap:5.9cqw}
+ .keys .row{aspect-ratio:1.78}
+ .keys aside{grid-template-columns:1.23fr 1fr}
+ .keys aside .links{gap:5px}
+ .keys aside .links>*{font-size:11px;padding:4px 5px}
+}
+@media(max-height:530px) and (orientation:landscape){
+ .keys aside figure.monitor{max-width:42dvh}
+ .keys .console button{padding:2px 3px;min-width:26px}
+ .keys aside .console{gap:3px}
+ .keys .console small{font-size:10px}
+ .keys{--page:min(92vw,176dvh)}
+}
+@media(max-width:640px) and (orientation:portrait) and (min-aspect-ratio:53/100){
+ .keys .row{aspect-ratio:1.28}
+ .keys .cap svg{width:45%;left:27.5%}
+ .keys nav{row-gap:8.7cqw;padding-block:3cqw 9cqw}
+ .keys aside figure.monitor{max-width:36dvh}
+}
+@media(max-width:640px) and (orientation:portrait) and (max-height:660px){
+ .keys aside h2{display:none}
+ .keys aside .line{font-size:13px;line-height:1.35;margin-bottom:2px}
+ .keys aside figure.monitor{max-width:35dvh}
+ .keys aside .links>*{font-size:11.5px;min-height:30px;padding:4px 6px}
+ .keys .console button{min-height:26px}
+ .keys aside p{font-size:12.5px}
+ .keys{--tail:20px}
+}
 </style>
 <header><h1>이장훈<span>소프트웨어 개발자</span></h1><a class="tools" href="#list">목록 보기</a><a href="https://github.com/breadhun0814" target="_blank" rel="noopener">GitHub ↗</a><button id="audio" class="tools" aria-label="타건음"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9H6L12 4V20L6 15H2ZM16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg>타건음 켜짐</button><div class="palette" role="group" aria-label="배경 색상"><span>배경</span><button type="button" title="웜 그레이" data-tone="stone" aria-label="웜 그레이 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#e6e1da;--bottom:#c5bdb3"></button><button type="button" title="안개 블루" data-tone="sky" aria-label="안개 블루 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#d8e5f1;--bottom:#a1b8d3"></button><button type="button" title="라일락" data-tone="lilac" aria-label="라일락 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#e7dff1;--bottom:#c4b0d6"></button><button type="button" title="민트" data-tone="mint" aria-label="민트 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#d8e5dc;--bottom:#b4c8c0"></button></div></header><div class="props" aria-hidden="true"></div>
-<main><div><div class="line">작업 목록 <small>01 — 08</small><a id="mode" href="#keyboard">키보드 보기 ↗</a></div><div class="guide" role="group" aria-label="키보드 단축키"><span><kbd>1~8</kbd> 프로젝트 선택</span><span><kbd>←</kbd><kbd>→</kbd> 프로젝트 이동</span><span><kbd>Enter</kbd> 프로젝트 링크 열기</span><span><kbd>Esc</kbd> 선택 해제</span></div><svg class="wire" aria-hidden="true" viewBox="0 0 440 185"><defs><linearGradient id="jack"><stop stop-color="#655c4e"/><stop offset=".28" stop-color="#fffef2"/><stop offset=".58" stop-color="#c2b9a7"/><stop offset=".92" stop-color="#776b5b"/><stop offset="1" stop-color="#c1b8ab"/></linearGradient><linearGradient id="coil" x2=".18" y2="1"><stop stop-color="#9f927b"/><stop offset=".18" stop-color="#fffced"/><stop offset=".48" stop-color="#f0ebdb"/><stop offset=".86" stop-color="#a89e87"/><stop offset="1" stop-color="#766b56"/></linearGradient><g id="loop"><path d="M8 81C-10 68 8 6 33 15C55 23 41 94 8 81" stroke="#766956" stroke-width="18"/><path d="M8 81C-10 68 8 6 33 15C55 23 41 94 8 81" stroke="url(#coil)" stroke-width="16"/><path d="M8 81C-10 68 8 6 33 15C55 23 41 94 8 81" stroke="#57483320" stroke-width="16" stroke-dasharray="1 2"/></g></defs><g fill="none"><path d="M30 168V119Q30 49 102 49H440" stroke="#93846b" stroke-width="20"/><path d="M29 168V118Q29 48 102 48H440" stroke="#e7dfcb" stroke-width="17"/><path d="M25 168V118Q25 44 102 44H440" stroke="#fff9ed" stroke-width="5"/><use href="#loop" x="94"/><use href="#loop" x="114"/><use href="#loop" x="134"/><use href="#loop" x="154"/><use href="#loop" x="174"/><use href="#loop" x="194"/><use href="#loop" x="214"/><use href="#loop" x="234"/><use href="#loop" x="254"/><use href="#loop" x="274"/><use href="#loop" x="294"/><use href="#loop" x="314"/><use href="#loop" x="334"/><use href="#loop" x="354"/><use href="#loop" x="374"/><use href="#loop" x="394"/><use href="#loop" x="414"/><use href="#loop" x="434"/></g><rect x="16" y="125" width="28" height="60" rx="5" fill="url(#jack)"/><path d="M16 132H44M16 136H44M16 140H44" stroke="#55483f" opacity=".6"/><rect x="9" y="158" width="42" height="28" rx="4" fill="url(#jack)"/></svg><nav aria-label="프로젝트"></nav><div class="rig" style="display:contents" aria-hidden="true"><b class="bolt"></b><b class="bolt"></b><b class="bolt"></b><b class="bolt"></b></div></div><p class="hint"><span class="mousehelp">마우스를 올리면 미리 보고, 클릭하거나 터치하면 선택할 수 있어요.</span><span class="touchhelp">키캡을 눌러 작업을 열고 사진을 넘겨 보세요.</span></p><aside></aside><details class="sound-credit"><summary>타건음 출처</summary>Keyboard sounds from Mechvibes (<a href="https://mechvibes.com">https://mechvibes.com</a>)<br>© Hai Nguyen · <a href="https://github.com/hainguyents13/mechvibes/tree/main/soundpacks/keyboard/eg-oreo">EG Oreo</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>숫자 키 녹음을 잘라 음높이와 음량, 고음을 조정했습니다.</details></main>
+<main><div><div class="line">작업 목록 <small>01 — 08</small><a id="mode" href="#keyboard">키보드 보기 ↗</a></div><div class="guide" role="group" aria-label="키보드 단축키"><span><kbd>1~8</kbd> 프로젝트 선택</span><span><kbd>←</kbd><kbd>→</kbd> 프로젝트 이동</span><span><kbd>Enter</kbd> 프로젝트 링크 열기</span><span><kbd>Esc</kbd> 선택 해제</span></div><svg class="wire" aria-hidden="true" viewBox="0 0 440 185"><defs><linearGradient id="jack"><stop stop-color="#655c4e"/><stop offset=".28" stop-color="#fffef2"/><stop offset=".58" stop-color="#c2b9a7"/><stop offset=".92" stop-color="#776b5b"/><stop offset="1" stop-color="#c1b8ab"/></linearGradient><linearGradient id="coil" x2=".18" y2="1"><stop stop-color="#9f927b"/><stop offset=".18" stop-color="#fffced"/><stop offset=".48" stop-color="#f0ebdb"/><stop offset=".86" stop-color="#a89e87"/><stop offset="1" stop-color="#766b56"/></linearGradient><g id="loop"><path d="M8 81C-10 68 8 6 33 15C55 23 41 94 8 81" stroke="#766956" stroke-width="18"/><path d="M8 81C-10 68 8 6 33 15C55 23 41 94 8 81" stroke="url(#coil)" stroke-width="16"/><path d="M8 81C-10 68 8 6 33 15C55 23 41 94 8 81" stroke="#57483320" stroke-width="16" stroke-dasharray="1 2"/></g></defs><g fill="none"><path d="M30 168V119Q30 49 102 49H440" stroke="#93846b" stroke-width="20"/><path d="M29 168V118Q29 48 102 48H440" stroke="#e7dfcb" stroke-width="17"/><path d="M25 168V118Q25 44 102 44H440" stroke="#fff9ed" stroke-width="5"/><use href="#loop" x="94"/><use href="#loop" x="114"/><use href="#loop" x="134"/><use href="#loop" x="154"/><use href="#loop" x="174"/><use href="#loop" x="194"/><use href="#loop" x="214"/><use href="#loop" x="234"/><use href="#loop" x="254"/><use href="#loop" x="274"/><use href="#loop" x="294"/><use href="#loop" x="314"/><use href="#loop" x="334"/><use href="#loop" x="354"/><use href="#loop" x="374"/><use href="#loop" x="394"/><use href="#loop" x="414"/><use href="#loop" x="434"/></g><rect x="16" y="125" width="28" height="60" rx="5" fill="url(#jack)"/><path d="M16 132H44M16 136H44M16 140H44" stroke="#55483f" opacity=".6"/><rect x="9" y="158" width="42" height="28" rx="4" fill="url(#jack)"/></svg><nav aria-label="프로젝트"></nav><div class="rig" style="display:contents" aria-hidden="true"><b class="bolt"></b><b class="bolt"></b><b class="bolt"></b><b class="bolt"></b></div></div><div class="hint"><div><h2>이장훈의 소프트웨어 작업실</h2><p>일상의 불편을 줄이는 도구부터 직접 만든 게임까지, 여덟 가지 작업을 모았습니다.</p><div><span class="mousehelp">마우스를 올리면 미리 보고, 클릭하거나 터치하면 선택할 수 있어요.</span><span class="touchhelp">키캡을 눌러 작업을 열고 사진을 넘겨 보세요.</span></div></div><div class="scene">
+<svg viewBox="0 0 440 300" fill="#f7efdb" stroke="#25261f" stroke-width="3" stroke-linejoin="round">
+<path fill="#272920" d="M18 245H420V250H18Z"/>
+<path fill="#bdb8a3" d="M93 45H260L292 64V206L272 219H91Z"/>
+<rect x="73" y="45" width="197" height="172" rx="11"/>
+<rect x="87" y="59" width="169" height="118" rx="10" fill="#353e36"/>
+<rect x="95" y="67" width="153" height="101" rx="6" fill="#b0c6ad"/>
+<path d="M96 81H247M101 74h6m6 0h6m6 0h6M209 194h39M209 199h26"/>
+<g stroke-width="1.6"><path transform="translate(107 92)" fill="#4e86ce" d="M0 0h10l3 4h11v15H0z"/><path transform="translate(142 92)" fill="#cd8741" d="M0 0h10l3 4h11v15H0z"/><path transform="translate(177 92)" fill="#408c71" d="M0 0h10l3 4h11v15H0z"/><path transform="translate(212 92)" fill="#a38dcc" d="M0 0h10l3 4h11v15H0z"/><path transform="translate(107 126)" fill="#ea7145" d="M0 0h10l3 4h11v15H0z"/><path transform="translate(142 126)" fill="#da8689" d="M0 0h10l3 4h11v15H0z"/><path transform="translate(177 126)" fill="#7386a4" d="M0 0h10l3 4h11v15H0z"/></g>
+<path d="M92 190h18v13H92z" fill="#ed653e"/>
+<path d="M64 220H241L259 243H48Z"/><path stroke-width="2" d="M70 227H239M65 234H246M80 224l-6 14m18-14-4 14m18-14-3 14m16-14v14m13-14v7m13-7v7m13-7v7m13-7v7m13-7 2 14m11-14 4 14m10-14 5 14m9-14 6 14"/>
+<path fill="#dc7142" d="M311 229H403V244H311Q299 237 311 229Z"/>
+<path d="M315 234h87M315 239h87M313 228v-12h84v12"/>
+<path d="M18 191h36l-4 52H24z" fill="#b3c6c1"/><path d="M25 190l-9-46 6-1 10 47M38 190l5-61 6 1-4 60M45 190l18-39 4 2-16 38" fill="#e4a439"/>
+<path fill="none" d="M309 115q-22-11-7-23t-3-21m13 31q12-5 6-15" stroke-dasharray="3 6"/>
+</svg><div class="cat" aria-hidden="true"></div></div></div><aside></aside><details class="sound-credit"><summary>타건음 출처</summary>Keyboard sounds from Mechvibes (<a href="https://mechvibes.com">https://mechvibes.com</a>)<br>© Hai Nguyen · <a href="https://github.com/hainguyents13/mechvibes/tree/main/soundpacks/keyboard/eg-oreo">EG Oreo</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>숫자 키 녹음을 잘라 음높이와 음량, 고음을 조정했습니다.</details></main>
 <footer><span>© 2026 이장훈</span><span>breadhun0814</span></footer>
 <dialog id="notes" aria-label="개발 기록"></dialog><dialog id="photo" aria-label="화면 확대"></dialog>
 <template id="intro"><div class="line">작업실 <small>INDEX</small></div><figure>
@@ -417,8 +668,9 @@ q('#photo').onkeydown=e=>{
  if(!['ArrowLeft','ArrowRight'].includes(e.key)||q('.viewport.large'))return
  e.preventDefault();flip(q('#photo'),e.key==='ArrowLeft'?-1:1)
 }
+const shortText=['지출을 묻고, 이체 전에 금액과 받는 사람을 검토하는 가상 은행입니다.','계약서 원문에서 지급 조건을 찾아 기한을 계산하고 증빙을 관리합니다.','환자 문의를 요청별로 나눠 부서에 배정하고 처리 결과를 한곳에서 확인합니다.','편지와 사진을 봉인하고, 약속한 날에 함께 열어 보는 디지털 타임캡슐입니다.','중복 로그를 묶고 필요한 코드와 조건만 골라 AI에 보낼 입력을 줄입니다.','다섯 친구 중 하나를 골라 함께 놀고, 말이나 글로 PC 안의 파일을 찾습니다.','같은 내부망에서 화면 공유, 화상 채팅, 파일 전송과 대화를 한 번에 처리합니다.','도시와 학교에서 엄마의 추격을 피해 열쇠를 모으는 1인칭 심리 공포 게임입니다.']
 function content(i){
- let d=db[i];return screen(i)+'<h2>'+d[2]+'</h2><p>'+summary[i]+'</p><div class="links"><button onclick="openNotes('+i+')">개발 기록 읽기 →</button>'+link(d)+'</div>'
+ let d=db[i];return screen(i)+'<h2>'+d[2]+'</h2><p class="longCopy">'+summary[i]+'</p><p class="shortCopy">'+shortText[i]+'</p><div class="links"><button onclick="openNotes('+i+')">개발 기록 읽기 →</button>'+link(d)+'</div>'
 }
 function show(i){
 shown=i
@@ -555,10 +807,9 @@ if(keys)fitLegends();else legends.forEach(s=>s.style.transform='')
 show(selected)
 }
 function reveal(button){
- if(keys)side.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
- else if(mobile.matches)button.scrollIntoView({block:'start'})
+ if(!keys&&mobile.matches)button.scrollIntoView({block:'start'})
 }
-function resetView(){selected=-1;show(-1);if(mobile.matches)nav.scrollIntoView({block:'center'})}
+function resetView(){selected=-1;show(-1);if(!keys&&mobile.matches)nav.scrollIntoView({block:'center'})}
 window.onhashchange=changeMode;mobile.onchange=()=>{if(!keys)show(selected)}
 
 document.addEventListener('keydown',e=>{
