@@ -742,7 +742,32 @@ body.keys[data-desk="olive"]:before{background-size:328px 328px;mix-blend-mode:o
 .keys nav.originals .row .cap:before{inset:0 11% 24%;transform:perspective(95cqw) rotateX(8deg);border-radius:10% 10% 14% 14%}
 .keys nav.originals .row .cap .num{top:77%;font-size:clamp(9px,12.5cqw,18px)}
 .keys nav.originals .row .cap:after{opacity:.32}
-</style><header><h1>이장훈<span>소프트웨어 개발자</span></h1><a class="tools" href="#list">목록 보기</a><a href="https://github.com/breadhun0814" target="_blank" rel="noopener">GitHub ↗</a><button id="audio" class="tools" aria-label="타건음"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9H6L12 4V20L6 15H2ZM16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg>타건음 켜짐</button><div class="palette" role="group" aria-label="배경 색상"><span>배경</span><button type="button" title="올리브" data-tone="olive" aria-label="올리브 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#85885a;--bottom:#44492d"></button><button type="button" title="안개 블루" data-tone="sky" aria-label="안개 블루 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#d8e5f1;--bottom:#a1b8d3"></button><button type="button" title="라일락" data-tone="lilac" aria-label="라일락 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#e7dff1;--bottom:#c4b0d6"></button><button type="button" title="민트" data-tone="mint" aria-label="민트 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#d8e5dc;--bottom:#b4c8c0"></button></div></header><div class="props" aria-hidden="true"></div>
+#miniature{position:absolute;left:0;right:0;height:0;pointer-events:none;z-index:2}
+#miniature .model{position:absolute;width:var(--room);height:var(--room);left:max(var(--inset),var(--gap));top:calc(var(--room)*-.5);filter:drop-shadow(0 6px 4px #25190842)}
+#miniature .right{left:auto;right:var(--gap)}
+#miniature i{display:block;width:100%;height:100%;background:var(--pair) left center/200% 100% no-repeat}
+#miniature .right i{background-position:right center}
+#miniature[data-current^="3-"] i{clip-path:polygon(2.5% 15%,43% 2%,87.5% 14.5%,87% 81%,44% 98%,2% 84%)}
+#miniature[data-current^="3-"] .right i{clip-path:polygon(13% 14.5%,57% 2%,97.5% 15%,97.5% 84%,53% 98%,12% 81%)}
+#miniature .cord{position:absolute;inset:calc(var(--band)*-.5) calc(var(--room)*.77 + var(--gap)) auto;height:var(--band);font-size:var(--band);text-align:center;color:white}
+#miniature .cord>svg{position:absolute;left:0;top:10%;width:100%;height:65%;fill:none;filter:drop-shadow(0 3px 2px #15180f55)}
+#miniature .cord b{position:absolute;left:50%;top:6%;transform:translateX(-50%);background:linear-gradient(#ffffff26,transparent),var(--accent);padding:.36em 1.25em;border:2px solid #f6f1df;border-radius:.8em;white-space:nowrap;font-size:clamp(12px,.2em,21px);line-height:1.23;box-shadow:inset 0 2px 3px #ffffff4a,0 3px 5px #1714106b}
+#miniature .cord>div{position:absolute;bottom:3%;width:100%;display:flex;justify-content:center;gap:.25em}
+#miniature .cord>div svg{height:.41em;width:.59em;padding:.078em;background:linear-gradient(#fffdf5,#dfd6c3);border:1px solid #fff7ec;box-shadow:0 2px #a79a82,0 4px 5px #16130855;border-radius:.1em;stroke:var(--accent);stroke-width:1.7;fill:none;stroke-linejoin:round;stroke-linecap:round}
+#miniature .pulses{filter:drop-shadow(0 0 5px white)}
+@media(prefers-reduced-motion:no-preference){
+#miniature .pulses{animation:flowMini 2s linear infinite}
+#miniature .model,#miniature .cord{animation:riseMini .32s ease-out both}
+}
+@keyframes flowMini{to{stroke-dashoffset:-172}}
+@keyframes riseMini{from{opacity:.65;transform:translateY(7px)}to{opacity:1;transform:none}}
+#miniature .cord>div:before{content:"";position:absolute;top:45%;height:4px;width:2.45em;background:#efe7d6;box-shadow:0 2px 3px #34211770;z-index:-1}
+#miniature .cord>div{isolation:isolate}
+#miniature .model:after{content:"";position:absolute;top:calc(46% - var(--band)*.19);right:6%;width:8%;height:7%;background:linear-gradient(#eee,var(--accent) 30%,var(--accent) 74%,#222);border:1px solid #fff8;box-shadow:0 2px 3px #1f1c1870;border-radius:2px}
+#miniature .right:after{right:auto;left:6%}
+#miniature:not(:has(.cord)) .model:after{display:none}
+#miniature[data-current^="3-"] .model:not(.right):after{right:10%}
+#miniature[data-current^="3-"] .right:after{left:10%}</style><header><h1>이장훈<span>소프트웨어 개발자</span></h1><a class="tools" href="#list">목록 보기</a><a href="https://github.com/breadhun0814" target="_blank" rel="noopener">GitHub ↗</a><button id="audio" class="tools" aria-label="타건음"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9H6L12 4V20L6 15H2ZM16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg>타건음 켜짐</button><div class="palette" role="group" aria-label="배경 색상"><span>배경</span><button type="button" title="올리브" data-tone="olive" aria-label="올리브 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#85885a;--bottom:#44492d"></button><button type="button" title="안개 블루" data-tone="sky" aria-label="안개 블루 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#d8e5f1;--bottom:#a1b8d3"></button><button type="button" title="라일락" data-tone="lilac" aria-label="라일락 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#e7dff1;--bottom:#c4b0d6"></button><button type="button" title="민트" data-tone="mint" aria-label="민트 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#d8e5dc;--bottom:#b4c8c0"></button></div></header><div class="props" aria-hidden="true"></div>
 <main><div><div class="line">작업 목록 <small>01 — 09</small><a id="mode" href="#keyboard">키보드 보기 ↗</a></div><div class="guide" role="group" aria-label="키보드 단축키"><span><kbd>1~9</kbd> 프로젝트 선택</span><span><kbd>←</kbd><kbd>→</kbd> 프로젝트 이동</span><span><kbd>Enter</kbd> 프로젝트 링크 열기</span><span><kbd>Esc</kbd> 선택 해제</span></div><svg class="wire" aria-hidden="true" viewBox="0 0 440 185" preserveAspectRatio="xMinYMax meet"><defs>
 <linearGradient id="satin" ><stop offset="0%" stop-color="#514b42"/><stop offset="4%" stop-color="#918880"/><stop offset="12%" stop-color="#dbd7ce"/><stop offset="21%" stop-color="#faf9f3"/><stop offset="32%" stop-color="#bebbb3"/><stop offset="36%" stop-color="#f2eee7"/><stop offset="52%" stop-color="#c6c1b8"/><stop offset="68%" stop-color="#8c8882"/><stop offset="86%" stop-color="#5c574e"/><stop offset="92%" stop-color="#9b968d"/><stop offset="100%" stop-color="#5e5951"/></linearGradient>
 <linearGradient id="rubber" ><stop offset="0%" stop-color="#625b50"/><stop offset="10%" stop-color="#a89e8e"/><stop offset="27%" stop-color="#e9e1d5"/><stop offset="43%" stop-color="#ded4c1"/><stop offset="67%" stop-color="#b9af9e"/><stop offset="90%" stop-color="#817667"/><stop offset="100%" stop-color="#564f45"/></linearGradient>
@@ -880,7 +905,7 @@ function content(i){
  let d=db[i];return screen(i)+'<h2>'+d[2]+'</h2><p class="longCopy">'+summary[i]+'</p><p class="shortCopy">'+shortText[i]+'</p><div class="links"><button onclick="openNotes('+i+')">개발 기록 읽기 →</button>'+link(d)+'</div>'
 }
 function show(i){
-shown=i
+shown=i;drawMini()
 if(i>=0)petPulse();else{awake=0;paintPet()}
 nav.querySelectorAll('section').forEach(e=>e.remove())
 nav.querySelectorAll('.row').forEach((e,k)=>{e.classList.toggle('on',k===i);e.setAttribute('aria-expanded',k===selected&&k===i);e.querySelector('em').textContent=k===selected&&k===i?'−':'+'})
@@ -1190,5 +1215,82 @@ if(i>=0){e.preventDefault();if(e.repeat)return;press(e.code||e.key,i);document.a
 }
 if(e.key==='Enter'&&shown>=0&&(!e.target.closest('a,button')||(selected===shown&&e.target.closest('.row')===nav.children[shown].firstChild))){e.preventDefault();if(!e.repeat){let url=db[shown][14];if(url)window.open(url,'_blank','noopener');else openNotes(shown)}}
 })
+const stage=document.createElement('div')
+stage.id='miniature';stage.setAttribute('aria-hidden','true')
+document.body.append(stage)
+const scenes=[
+['#32664f','이체 전 한 번 더 확인','user coin check'],
+['#895528','계약 조건부터 지급 기한까지','file calendar check'],
+['#217467','문의 한 통, 요청은 따로','chat calendar file check'],
+['#76528f','약속한 날에 열리는 편지','mail lock calendar'],
+['#315c80','중복은 줄이고 조건은 유지','file cut check'],
+['#90524b','파일 이름으로 찾아요','folder search paw'],
+['#27497b','같은 내부망에서만 연결','screen video folder chat'],
+['#79332d','추격을 피해 열쇠 수집','eye key lock'],
+['#226464','손동작으로 펼치는 대결','user bolt user']]
+const glyphs={
+screen:'M2 3H22V17H2ZM12 17V21M7 21H17M12 14V6M8 10L12 6L16 10',
+video:'M2 6H15V18H2ZM15 10L22 6V18L15 14',
+folder:'M2 5H9L11 7H22V20H2ZM6 13H18M9 10L6 13L9 16M15 10L18 13L15 16',
+chat:'M8 3H16Q22 3 22 10T16 17H10L5 21V17Q2 16 2 10T8 3ZM7 10H7.6M12 10H12.6M17 10H17.6',
+user:'M7 7a5 5 0 1 0 10 0a5 5 0 1 0-10 0M3 21Q3 14 12 14T21 21Z',
+coin:'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M7 8L10 16L12 10L14 16L17 8M6 12H18',
+check:'M3 12L9 18L21 5',file:'M5 2H14L20 8V22H5ZM14 2V8H20M9 12H16M9 16H14',
+calendar:'M3 5H21V21H3ZM3 10H21M8 2V7M16 2V7M8 15L11 18L16 13',
+mail:'M2 5H22V19H2ZM2 5L12 13L22 5',lock:'M4 10H20V22H4ZM7 10V7a5 5 0 0 1 10 0V10M12 15V17',
+cut:'M3 6a3 3 0 1 0 6 0a3 3 0 1 0-6 0M3 18a3 3 0 1 0 6 0a3 3 0 1 0-6 0M8 8L21 20M8 16L21 4',
+search:'M2 10a8 8 0 1 0 16 0a8 8 0 1 0-16 0M16 16L22 22',
+paw:'M5 18Q12 2 19 18Q19 23 12 20Q5 23 5 18ZM3 8V10M9 4V6M15 4V6M21 8V10',
+eye:'M1 12Q12-4 23 12Q12 28 1 12ZM8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0',
+key:'M12 7a5 5 0 1 0 5 5a5 5 0 0 0-5-5M13 11L3 21M6 18L9 21M9 15L11 17',
+bolt:'M14 1L3 14H11L10 23L21 9H13Z'}
+let frameMini
+function drawMini(){
+ cancelAnimationFrame(frameMini)
+ if(!keys||shown<0){stage.replaceChildren();stage.hidden=true;return}
+ frameMini=requestAnimationFrame(()=>{
+ const i=shown,[tone,caption,icons]=scenes[i],rect=e=>e.getBoundingClientRect(),W=document.documentElement.clientWidth,H=innerHeight
+ const box=side.querySelector('.monitor'),info=side.firstElementChild
+ if(!box||!info||i<0||!keys)return
+ const pic=rect(box),copy=rect(info),board=rect(nav),top=Math.max(board.bottom,...legends.map(s=>rect(s).bottom))+6
+ const end=Math.min(pic.top,copy.top)-6,space=end-top
+ let inset=0,y=(top+end)/2,size=Math.min(W*.22,H*.42,board.left*1.38,2*(copy.top-y)+board.left*.35),band=Math.min(104,space,W*.058)
+ const stacked=pic.top>=copy.bottom-2||copy.top>=pic.bottom-2
+ if(stacked){
+ size=Math.min(pic.left-4,W-pic.right-4,pic.height*.8)
+ y=pic.top+pic.height*.45;band=0
+ if(size<54){
+ const links=rect(info.querySelector('.links')),last=Math.max(...[...info.querySelectorAll('.links>*')].map(e=>rect(e).right))
+ size=Math.min((copy.right-last-6)/2,(pic.top-links.top)-5,72)
+ y=links.top+size/2+2
+ inset=copy.right-2*size-3
+ if(size<28){size=Math.max(0,copy.top-board.bottom-4);inset=0;y=(board.bottom+copy.top)/2}
+ }
+ }else if(size<.105*W||space<30){
+ size=Math.max(Math.min(board.left-3,H*.35),Math.min(space,W*.17))
+ if(space<30)band=0
+ }
+ const margin=Math.max(3,Math.min(.01*W,board.left-size))
+ if(!stacked&&size>board.left-margin){
+ size=Math.min(size,Math.max(copy.left-margin-1,(copy.top-y+.36*(copy.left-margin)-4)/.65))
+ size=Math.min(size,(y-board.bottom+board.left*.5)*1.4,(copy.top-y+board.left*.4)*1.37,(W-rect(legends[8]).right-margin-3))
+ }
+ size=Math.max(0,Math.floor(size))
+ stage.hidden=size<14
+ if(stage.hidden)return
+ const cable=band>=30,large=band>=66
+ stage.style.cssText='--inset:'+inset+'px;--room:'+size+'px;--accent:'+tone+';--gap:'+margin+'px;--band:'+band+'px;top:'+(y+scrollY)+'px'
+ stage.style.setProperty('--pair','url("pair'+i+'.webp")')
+ if(stage.dataset.current==i+'-'+large+'-'+cable&&stage.children.length)return
+ stage.dataset.current=i+'-'+large+'-'+cable
+ const path='M0 24 C85 24 75 70 184 51 S290 14 420 18 H580 C710 14 707 33 816 51 S915 24 1000 24'
+ stage.innerHTML=(cable?`<div class="cord"><svg viewBox="0 0 1000 80" preserveAspectRatio="none"><path d="${path}" stroke="var(--accent)" stroke-width="13"/><path d="${path}" stroke="#ffffff48" stroke-width="4" transform="translate(0,-3)"/><path class="pulses" d="${path}" stroke="white" stroke-width="7" stroke-dasharray="1 42" stroke-linecap="round"/></svg><b>${caption}</b>${large?'<div>'+icons.split(' ').map(k=>'<svg viewBox="0 0 24 24"><path d="'+glyphs[k]+'"/></svg>').join('')+'</div>':''}</div>`:'')+'<div class="model"><i></i></div><div class="model right"><i></i></div>'
+ }
+ )}
+addEventListener('resize',drawMini)
+document.fonts.ready.then(drawMini)
+new ResizeObserver(drawMini).observe(side)
+side.addEventListener('load',drawMini,true)
+
 changeMode()
 </script></html>
