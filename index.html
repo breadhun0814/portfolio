@@ -626,7 +626,54 @@ main .links a:active,#notes .plate .links a:active{transform:translateY(2px);box
 .keys:has(#visitor:not([hidden])) .guide{visibility:hidden}
 @media(max-height:530px){.monitor .playClip{padding:4px 7px;font-size:11px}#cinema p{padding:5px 10px;font-size:12px}#cinema video{max-height:calc(90dvh - 99px)}}
 </style>
-<header><h1>이장훈<span>소프트웨어 개발자</span></h1><a class="tools" href="#list">목록 보기</a><a href="https://github.com/breadhun0814" target="_blank" rel="noopener">GitHub ↗</a><button id="audio" class="tools" aria-label="타건음"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9H6L12 4V20L6 15H2ZM16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg>타건음 켜짐</button><div class="palette" role="group" aria-label="배경 색상"><span>배경</span><button type="button" title="웜 그레이" data-tone="stone" aria-label="웜 그레이 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#e6e1da;--bottom:#c5bdb3"></button><button type="button" title="안개 블루" data-tone="sky" aria-label="안개 블루 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#d8e5f1;--bottom:#a1b8d3"></button><button type="button" title="라일락" data-tone="lilac" aria-label="라일락 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#e7dff1;--bottom:#c4b0d6"></button><button type="button" title="민트" data-tone="mint" aria-label="민트 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#d8e5dc;--bottom:#b4c8c0"></button></div></header><div class="props" aria-hidden="true"></div>
+<style>/* Sage enclosure & OLED */
+#petPanel{display:none}
+.keys .rig .bolt{display:none}
+.keys nav{
+ grid-template-columns:1.83fr repeat(9,minmax(0,1fr));padding-inline:3.3cqw;
+ border-radius:3cqw;
+ background:linear-gradient(90deg,#48543c38,transparent 2%,transparent 97%,#39432152),linear-gradient(165deg,#b4bf99,#9da982 48%,#8b9978);
+ box-shadow:inset 0 .18cqw .18cqw #edf3da,inset 0 -.42cqw .55cqw #3641266b,inset .21cqw .22cqw .6cqw #e2ebcd80,0 .22cqw #808d6b,0 .65cqw #717e5c,0 1cqw #626f50,0 1.18cqw #47543b,0 1.5cqw .48cqw #21251b8a,.55cqw 2.7cqw 2cqw #2f322557
+}
+.keys nav:before{inset-inline:3cqw;background:#201f1b;box-shadow:0 0 0 .12cqw #534e42,0 0 0 .26cqw #ebebd7,0 0 0 .4cqw #626858,0 .21cqw .1cqw .45cqw #dae2c3}
+.keys nav .row{aspect-ratio:.72}
+.keys nav .row .cap svg{width:51%;left:24.5%}
+.keys nav #petPanel{
+ display:block;order:-1;z-index:2;align-self:stretch;position:relative;isolation:isolate;padding:0;margin:0 .28cqw 0 0;min-width:0;
+ border:0;border-radius:1.2cqw;background:linear-gradient(150deg,#292a23,#100f0f 52%,#171917);
+ box-shadow:inset 0 0 0 .14cqw #070805,inset .12cqw .16cqw .18cqw .17cqw #ffffff40,0 0 0 .1cqw #211e19;
+ cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent
+}
+#petPanel:focus-visible{outline:3px solid #fff3b4;outline-offset:2px}
+#petPanel canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;filter:drop-shadow(0 0 3px #faf0bc46)}
+#petPanel:before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:1;background:linear-gradient(152deg,#ffffff10,transparent 44%),repeating-linear-gradient(0deg,#0002 0 1px,transparent 1px 3px)}
+#petPanel:after{content:"";position:absolute;top:calc(100% + 1.08cqw);left:14%;height:.65cqw;aspect-ratio:1;border-radius:50%;background:#dbff82;box-shadow:0 0 0 1px #526339,0 0 .45cqw #c7ff42,1.45cqw 0 #c6ea78,1.45cqw 0 0 1px #596246}
+.keys nav #petPanel:hover canvas{filter:drop-shadow(0 0 4px #ffebaa88)}
+@media(max-width:890px) and (min-height:531px),(max-width:1050px) and (orientation:portrait){
+ .keys nav{grid-template-columns:repeat(5,minmax(0,1fr));padding-inline:4cqw;border-radius:4.6cqw}
+ .keys nav .entry:nth-child(n){grid-column:span 1}
+ .keys nav .entry:nth-child(n) .row{height:auto;aspect-ratio:.95}
+ .keys nav #petPanel{border-radius:2cqw;margin:0;box-shadow:0 0 0 .55cqw #22231e, inset 1px 1px 2px #fff5}
+ #petPanel:after{top:calc(100% + 3.8cqw);left:38%;height:1.2cqw;box-shadow:0 0 0 1px #526339,0 0 .5cqw #c7ff42,3cqw 0 #c6ea78,3cqw 0 0 1px #596246}
+ .keys nav .entry:nth-child(n) .cap svg{top:38%;width:49%;left:25.5%}
+ .keys nav .entry:nth-child(n) .row strong{font-size:clamp(10.5px,3cqw,15px)}
+}
+@media(max-width:640px) and (orientation:portrait) and (min-aspect-ratio:53/100){.keys nav .entry:nth-child(n) .row{aspect-ratio:1.1}}
+@media(min-width:641px) and (max-width:890px) and (min-height:531px) and (max-height:900px){
+ .keys nav .entry:nth-child(n) .row{aspect-ratio:1.37}
+ .keys nav .entry:nth-child(n) .row strong{font-size:2.15cqw}
+ .keys nav .entry:nth-child(n) .cap svg{width:36%;left:32%}
+ #petPanel:after{top:calc(100% + 2.7cqw)}
+}
+@media(max-height:530px) and (orientation:landscape){
+ .keys nav .entry:nth-child(n) .row{aspect-ratio:1.08}
+ #petPanel:after{top:calc(100% + .56cqw)}
+ .keys nav .entry:nth-child(n) .row strong{font-size:clamp(9px,1.6cqw,13px)}
+}
+@media(min-height:531px) and (max-height:650px) and (max-width:890px) and (orientation:landscape){
+ .keys nav .entry:nth-child(n) .row{aspect-ratio:1.52}
+}
+</style><header><h1>이장훈<span>소프트웨어 개발자</span></h1><a class="tools" href="#list">목록 보기</a><a href="https://github.com/breadhun0814" target="_blank" rel="noopener">GitHub ↗</a><button id="audio" class="tools" aria-label="타건음"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9H6L12 4V20L6 15H2ZM16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg>타건음 켜짐</button><div class="palette" role="group" aria-label="배경 색상"><span>배경</span><button type="button" title="웜 그레이" data-tone="stone" aria-label="웜 그레이 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#e6e1da;--bottom:#c5bdb3"></button><button type="button" title="안개 블루" data-tone="sky" aria-label="안개 블루 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#d8e5f1;--bottom:#a1b8d3"></button><button type="button" title="라일락" data-tone="lilac" aria-label="라일락 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#e7dff1;--bottom:#c4b0d6"></button><button type="button" title="민트" data-tone="mint" aria-label="민트 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#d8e5dc;--bottom:#b4c8c0"></button></div></header><div class="props" aria-hidden="true"></div>
 <main><div><div class="line">작업 목록 <small>01 — 09</small><a id="mode" href="#keyboard">키보드 보기 ↗</a></div><div class="guide" role="group" aria-label="키보드 단축키"><span><kbd>1~9</kbd> 프로젝트 선택</span><span><kbd>←</kbd><kbd>→</kbd> 프로젝트 이동</span><span><kbd>Enter</kbd> 프로젝트 링크 열기</span><span><kbd>Esc</kbd> 선택 해제</span></div><svg class="wire" aria-hidden="true" viewBox="0 0 440 185" preserveAspectRatio="xMinYMax meet"><defs>
 <linearGradient id="satin" ><stop offset="0%" stop-color="#514b42"/><stop offset="4%" stop-color="#918880"/><stop offset="12%" stop-color="#dbd7ce"/><stop offset="21%" stop-color="#faf9f3"/><stop offset="32%" stop-color="#bebbb3"/><stop offset="36%" stop-color="#f2eee7"/><stop offset="52%" stop-color="#c6c1b8"/><stop offset="68%" stop-color="#8c8882"/><stop offset="86%" stop-color="#5c574e"/><stop offset="92%" stop-color="#9b968d"/><stop offset="100%" stop-color="#5e5951"/></linearGradient>
 <linearGradient id="rubber" ><stop offset="0%" stop-color="#625b50"/><stop offset="10%" stop-color="#a89e8e"/><stop offset="27%" stop-color="#e9e1d5"/><stop offset="43%" stop-color="#ded4c1"/><stop offset="67%" stop-color="#b9af9e"/><stop offset="90%" stop-color="#817667"/><stop offset="100%" stop-color="#564f45"/></linearGradient>
@@ -766,6 +813,7 @@ function content(i){
 }
 function show(i){
 shown=i
+if(i>=0)petPulse();else{awake=0;paintPet()}
 nav.querySelectorAll('section').forEach(e=>e.remove())
 nav.querySelectorAll('.row').forEach((e,k)=>{e.classList.toggle('on',k===i);e.setAttribute('aria-expanded',k===selected&&k===i);e.querySelector('em').textContent=k===selected&&k===i?'−':'+'})
 if(keys){
@@ -840,7 +888,7 @@ audioButton.onclick=()=>{enabled=!enabled;label();try{localStorage.setItem('typi
 label()
 function press(code,i){
  if(held.has(code))return
- held.set(code,i);nav.children[i].firstChild.classList.add('down');clack(i)
+ if(keys)petPulse("jump");held.set(code,i);nav.children[i].firstChild.classList.add('down');clack(i)
 }
 function release(code){
  if(!held.has(code))return
@@ -856,7 +904,7 @@ window.addEventListener('keyup',e=>release(e.code||e.key))
 for(const t of ['pointerup','pointercancel'])window.addEventListener(t,e=>release(e.pointerId))
 window.addEventListener('blur',()=>{held.clear();nav.querySelectorAll('.down').forEach(b=>b.classList.remove('down'))})
 
-const deskColors=[["stone","웜 그레이","#eeeae5","#dad6d1","#bcb8b3"],["sky","안개 블루","#f0f5fe","#d8e5f1","#a1b8d3"],["lilac","라일락","#fbf3fe","#e7dff1","#c4b0d6"],["mint","민트","#eaf2e9","#d8e5dc","#b4c8c0"]]
+const deskColors=[["stone","웜 그레이","#eeeee6","#d9dbcf","#b5b9aa"],["sky","안개 블루","#f0f5fe","#d8e5f1","#a1b8d3"],["lilac","라일락","#fbf3fe","#e7dff1","#c4b0d6"],["mint","민트","#eaf2e9","#d8e5dc","#b4c8c0"]]
 function chooseDesk(name){
  const [id,label,light,mid,shade]=deskColors.find(a=>a[0]===name)||deskColors[0]
  for(const [key,c] of Object.entries({light,mid,shade})) document.body.style.setProperty('--'+key,c)
@@ -956,6 +1004,106 @@ moruKey.addEventListener('pointerdown',e=>{
 for(const t of ['pointerup','pointercancel','pointerleave'])moruKey.addEventListener(t,()=>clearTimeout(hold))
 window.addEventListener('pointerup',()=>clearTimeout(hold))
 moruKey.addEventListener('click',e=>{if(skip&&e.detail){skip=false;e.preventDefault();e.stopImmediatePropagation()}},true)
+
+// Moru's display uses four-frame sprite strips from moru-desktop-pet.
+const panel=document.createElement('button')
+panel.type='button';panel.id='petPanel';panel.title='모루 쓰다듬기'
+panel.setAttribute('aria-label',panel.title);panel.innerHTML='<canvas aria-hidden="true"></canvas>'
+nav.append(panel)
+const oled=panel.firstChild,pen=oled.getContext('2d',{willReadFrequently:true}),still=matchMedia('(prefers-reduced-motion: reduce)')
+const sheets={}, poses=['copy','read','idle','carry','search','idle','search','idle','idle']
+const symbols={
+ heart:'0110110/1111111/1111111/0111110/0011100/0001000',
+ z:'11111/00010/00100/01000/11111',
+ coin:'01110/11011/11011/11011/01110',
+ tick:'000001/000010/100100/011000',
+ mail:'111111111/110000011/101000101/100101001/100010001/111111111',
+ snip:'10001/01010/00100/01010/10101/01010',
+paw:'01010/11011/00000/10101/01110/11111/01110',
+spark:'00100/00100/11111/00100/00100',
+ cross:'001100/001100/111111/111111/001100/001100',
+ star:'0001000/0001100/0111100/1110111/0011110/0011000/0001000',
+ alert:'0110/0110/0110/0110/0000/0110',
+ video:'111111001/100001011/100001111/100001011/111111001'
+}
+let awake=0,heartUntil=0,jumpAt=-1000,petTimer,looking=false
+function petPulse(type){
+ const now=performance.now()
+ awake=now+3800
+ if(type==='love')heartUntil=now+1600
+ if(type==='jump'||type==='love')jumpAt=now
+ paintPet()
+}
+function paintPet(){
+ clearTimeout(petTimer)
+ if(!keys||document.hidden||!pen||!panel.offsetWidth)return
+ const now=performance.now(),age=now-jumpAt,love=now<heartUntil,active=now<awake||looking||selected>=0
+ const k=active?shown:-1,t=still.matches?0:Math.floor(now/240),f=t%4
+ const w=Math.max(36,Math.round(56*panel.clientWidth/panel.clientHeight)),h=56
+ if(oled.width!==w||oled.height!==h){oled.width=w;oled.height=h}
+ const box=(x,y,a,b,c)=>{pen.fillStyle=c;pen.fillRect(Math.round(x),Math.round(y),a,b)}
+ function dot(key,x,y,c,s=1){symbols[key].split('/').forEach((row,j)=>[...row].forEach((bit,l)=>{if(bit==='1')box(x+l*s,y+j*s,s,s,c)}))}
+ pen.clearRect(0,0,w,h)
+ const sleeping=!active,leap=age<480&&!still.matches
+ const hop=leap?Math.round(Math.sin(age/480*Math.PI)*9):0
+ const pose=sleeping?'sleep':love?'idle-blink':leap?'idle':k===5&&f===3?'idle-blink':poses[k]||'idle'
+ const img=sheets[pose]||sheets.idle
+ const size=Math.min(w-3,48),x=Math.round((w-size)/2)-(w>69?4:0),y=49-size-hop+(k===7&&!leap?5+f:0)
+ if(img?.naturalWidth){
+  pen.imageSmoothingEnabled=true
+  pen.drawImage(img,f*96,0,96,96,x,y,size,size)
+  try{
+   const p=pen.getImageData(0,0,w,h),d=p.data
+   for(let i=0;i<d.length;i+=4){
+    if(d[i+3]<85){d[i+3]=0;continue}
+    const tone=d[i+1],v=tone<62?35:tone<105?123:tone<160?197:248
+    d[i]=v;d[i+1]=v*.96;d[i+2]=v*.81;d[i+3]=255
+   }
+   pen.putImageData(p,0,0)
+  }catch{}
+ }
+ const pink='#ff91a5',cream='#fff1ca',sx=w-20,sy=4+(f%2)
+ if(love){dot('heart',sx,sy,pink,2);dot('heart',4,12-f,pink);dot('spark',w-10,32,cream)}
+ else if(sleeping){dot('z',x+7,16,cream);dot('z',x+14,9-f,cream);dot('heart',sx,sy+4,pink,w>58?2:1)}
+ else if(!leap){
+  const badge=['coin','tick','cross','mail','snip','paw','video','alert','star'][k]||'spark'
+  dot(badge,sx,sy,tones[k]||cream,w>=55?2:1)
+  if(k===0)dot('coin',4,17-f*3,'#f2c16e',2)
+  if(k===1){
+   const a=x+size/2-7
+   box(a-1,33,16,15,'#40372f');box(a,34,14,13,cream)
+   for(let l=0;l<3;l++)box(a+2,36+l*3,6+l,1,'#6e5640')
+   dot('tick',a+9,40,'#679655')
+  }
+  if(k===2){
+   box(0,42,w,1,'#6fb490')
+   const pulse=[0,0,0,1,2,0,-4,-8,-2,4,2,0,0,0,0]
+   pulse.forEach((v,j)=>{const a=Math.round(w/2)-10+j+f*2;box(a,42,1,1,'#191f1d');box(a,42+Math.min(v,pulse[j-1]||0),1,Math.abs(v-(pulse[j-1]||0))+1,'#89ffcb')})
+  }
+  if(k===3){dot('heart',x+2,19-f*2,pink)}
+  if(k===5){dot('heart',4,15-f*2,pink);if(f%2)dot('spark',w-9,32,cream)}
+  if(k===4||k===6){
+   const a=x+size/2-11
+   box(a,35,22,12,'#1a2225');box(a+1,36,20,10,'#93b9c1');box(a-2,47,26,2,cream)
+   if(k===4){box(a+4,39,5+f*3,1,'#29303b');box(a+4,42,8,1,'#29303b')}else dot('video',a+7,39,'#172330')
+  }
+  if(k===7){box(0,41,w,15,'#141412');box(0,41,w,2,'#b79577');box(x+8,40,6,4,cream);box(x+size-14,40,6,4,cream)}
+  if(k===8){box(x+6,y+size*.43,size-12,4,'#69ded3');box(x+size-7,y+size*.46-3,5,3,'#69ded3');box(x+5,y+size*.65,size-10,10,'#202321');dot('star',4,31-f*3,cream)}
+ }
+ petTimer=setTimeout(paintPet,leap?32:still.matches?1000:190)
+}
+for(const name of ['idle','sleep','read','carry','copy','search','idle-blink']){
+ const img=new Image()
+ img.onload=()=>{sheets[name]=img;paintPet()}
+ img.src=name==='idle'?'idle-moru.png':'oled-'+name+'.png'
+}
+panel.onclick=()=>petPulse('love')
+panel.onpointerenter=e=>{if(e.pointerType==='mouse'){looking=true;petPulse()}}
+panel.onpointerleave=()=>{looking=false;paintPet()}
+panel.onfocus=()=>petPulse()
+nav.querySelectorAll('.row').forEach(b=>b.addEventListener('pointerenter',()=>petPulse()))
+document.addEventListener('visibilitychange',paintPet)
+window.addEventListener('resize',paintPet)
 
 window.onhashchange=changeMode;mobile.onchange=()=>{if(!keys)show(selected)}
 
