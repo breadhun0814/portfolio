@@ -1427,7 +1427,7 @@ stillMini.addEventListener('change',()=>{stage.dataset.layout='';drawMini()})
 let frameMini
 function drawMini(){
  cancelAnimationFrame(frameMini)
- if(!keys||shown<0){stage.replaceChildren();stage.hidden=true;return}
+ if(!keys||shown<0||matchMedia('(max-width:640px) and (orientation:portrait)').matches){stage.replaceChildren();stage.hidden=true;return}
  frameMini=requestAnimationFrame(()=>{
  const i=shown,[tone,caption,icons]=scenes[i],rect=e=>e.getBoundingClientRect(),W=document.documentElement.clientWidth,H=innerHeight
  const box=side.querySelector('.monitor'),info=side.firstElementChild
