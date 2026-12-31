@@ -762,7 +762,8 @@ body.keys:before{content:"";position:absolute;inset:0;pointer-events:none;z-inde
 @media(prefers-reduced-motion:no-preference){#miniature .signal{animation:fiberLight 4s linear infinite}}
 @keyframes fiberLight{to{stroke-dashoffset:calc(var(--pitch) * 1.31)}}
 #miniature .cord>svg{stroke-linejoin:round;stroke-linecap:round;top:0;height:100%;overflow:visible;filter:drop-shadow(0 2px 1px #24181244)}
-#miniature .model i{position:relative}</style><header><h1>이장훈<span>소프트웨어 개발자</span></h1><a class="tools" href="#list">목록 보기</a><a href="https://github.com/breadhun0814" target="_blank" rel="noopener">GitHub ↗</a><button id="audio" class="tools" aria-label="타건음"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9H6L12 4V20L6 15H2ZM16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg>타건음 켜짐</button><div class="palette" role="group" aria-label="배경 색상"><span>배경</span><button type="button" title="파랑" data-tone="sky" aria-label="파랑 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#cfe4f8;--bottom:#99b9df"></button><button type="button" title="초록" data-tone="mint" aria-label="초록 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#d6ead4;--bottom:#a5cbaa"></button><button type="button" title="보라" data-tone="lilac" aria-label="보라 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#e4d9f5;--bottom:#bca3d7"></button></div></header><div class="props" aria-hidden="true"></div>
+#miniature .model i{position:relative}
+#miniature .model{z-index:2}</style><header><h1>이장훈<span>소프트웨어 개발자</span></h1><a class="tools" href="#list">목록 보기</a><a href="https://github.com/breadhun0814" target="_blank" rel="noopener">GitHub ↗</a><button id="audio" class="tools" aria-label="타건음"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9H6L12 4V20L6 15H2ZM16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg>타건음 켜짐</button><div class="palette" role="group" aria-label="배경 색상"><span>배경</span><button type="button" title="파랑" data-tone="sky" aria-label="파랑 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#cfe4f8;--bottom:#99b9df"></button><button type="button" title="초록" data-tone="mint" aria-label="초록 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#d6ead4;--bottom:#a5cbaa"></button><button type="button" title="보라" data-tone="lilac" aria-label="보라 배경" onclick="chooseDesk(this.dataset.tone)" style="--top:#e4d9f5;--bottom:#bca3d7"></button></div></header><div class="props" aria-hidden="true"></div>
 <main><div><div class="line">작업 목록 <small>01 — 09</small><a id="mode" href="#keyboard">키보드 보기 ↗</a></div><div class="guide" role="group" aria-label="키보드 단축키"><span><kbd>1~9</kbd> 프로젝트 선택</span><span><kbd>←</kbd><kbd>→</kbd> 프로젝트 이동</span><span><kbd>Enter</kbd> 프로젝트 링크 열기</span><span><kbd>Esc</kbd> 선택 해제</span></div><svg class="wire" aria-hidden="true" viewBox="0 0 440 185" preserveAspectRatio="xMinYMax meet"><defs>
 <linearGradient id="satin" ><stop offset="0%" stop-color="#514b42"/><stop offset="4%" stop-color="#918880"/><stop offset="12%" stop-color="#dbd7ce"/><stop offset="21%" stop-color="#faf9f3"/><stop offset="32%" stop-color="#bebbb3"/><stop offset="36%" stop-color="#f2eee7"/><stop offset="52%" stop-color="#c6c1b8"/><stop offset="68%" stop-color="#8c8882"/><stop offset="86%" stop-color="#5c574e"/><stop offset="92%" stop-color="#9b968d"/><stop offset="100%" stop-color="#5e5951"/></linearGradient>
 <linearGradient id="rubber" ><stop offset="0%" stop-color="#625b50"/><stop offset="10%" stop-color="#a89e8e"/><stop offset="27%" stop-color="#e9e1d5"/><stop offset="43%" stop-color="#ded4c1"/><stop offset="67%" stop-color="#b9af9e"/><stop offset="90%" stop-color="#817667"/><stop offset="100%" stop-color="#564f45"/></linearGradient>
@@ -1237,41 +1238,30 @@ function jackPosition(index,k,rooms,size,margin,band){
  const [first,last]=outlines[index][k]
  const scale=rooms?rooms[k][0]/(last-first+1):size/512
  const origin=rooms?5-first*scale:margin
- // Keep the mount on TokSnip's narrow window jamb.
- const inset=index===4?7:-3
- return origin+wallEdges[index][k]*scale+inset*band/100
+ return origin+wallEdges[index][k]*scale
 }
 function routeArt(i,width,height){
  const w=width*100/height,mid=height<66?66:43,port=height<66?57:51
  const ink=['#306653','#86583a','#287768','#826599','#38638a','#a35946','#305492','#683b40','#306865'][i]
  const x=t=>Math.round(t*w),low=height<66?73:[65,70,75,74,62,78,71,62,75][i],far=height<66?73:[73,62,71,65,74,71,71,74,65][i]
- const curve='M12 '+port+' H47 C'+x(.09)+' '+port+' '+x(.094)+' '+low+' '+x(.16)+' '+low+
+ const curve='M16 '+port+' H47 C'+x(.09)+' '+port+' '+x(.094)+' '+low+' '+x(.16)+' '+low+
  ' S'+x(.24)+' '+mid+' '+x(.34)+' '+mid+' H'+x(.66)+' C'+x(.76)+' '+mid+' '+x(.76)+' '+far+' '+x(.84)+' '+far+
- ' S'+x(.91)+' '+port+' '+(w-47)+' '+port+' H'+(w-12)
+ ' S'+x(.91)+' '+port+' '+(w-47)+' '+port+' H'+(w-16)
  const stride=Math.round(w/3),pitch=Math.min(41,stride*.145)
  const dash='.2 '+(pitch-.2)+' .2 '+(pitch-.2)+' .2 '+(stride-2*pitch-.2)
  const led=(r,color,filter='')=>'<use href="#fiber" stroke="'+color+'" stroke-width="'+r+'" stroke-dasharray="'+dash+'" class="signal" '+filter+'/>'
- const plug=`<g transform="scale(.8)"><g transform="translate(11 0)">
- <path d="M-29 -17L-3 -22L1 -19V19L-3 22L-29 17Z" fill="#35231488" transform="translate(-2 2)"/>
- <path d="M-29 -17L-3 -22V22L-29 17Z" fill="url(#socket)" stroke="#745f46" stroke-width="1.2"/>
- <path d="M-3 -22L1 -19V19L-3 22Z" fill="#776d61"/>
- <path d="M-27 -16L-5 -20V19" stroke="#fffae5" stroke-width="1.1"/>
- <path d="M-23 -12L-3 -15V15L-23 12Z" fill="#242021" stroke="#665342"/>
- <path d="M-21 -10L-3 -13V12L-21 10Z" fill="#121822" stroke="#dad9cc" stroke-width=".7"/>
- <circle cx="-15" cy="-15.5" r="1.3" fill="#675741"/><circle cx="-15" cy="15.5" r="1.3" fill="#675741"/>
- </g><g transform="translate(11 0)"><path d="M-18 -10L2 -12H12V12H2L-18 10Z" fill="url(#glassJack)" stroke="#4c6178"/>
- <path d="M-16 -7H5M-16 -4H5M-16 -1H5M-16 2H5M-16 5H5M-16 8H5" stroke="#fff7cc" stroke-width="1.35"/>
- <path d="M-15 -8V8M-10 -8V8M-5 -8V8" stroke="#bb945a" stroke-width="1.6"/>
- <path d="M-18 -9L4 -11V10L-18 9Z" fill="#c7ecff44" stroke="#fff9"/>
- <path d="M-14 -8L-6 -9L1 8H-7Z" fill="#fffa"/>
- <path d="M3 -12H19L28 -8H38V8H28L19 12H3Z" fill="url(#boot)" stroke="#13213b99"/>
- <path d="M5 -9H18L24 -6" stroke="#fff6" stroke-width="1.3"/>
- ${[24,28,32,36].map(v=>'<rect x="'+v+'" y="-9" width="3.7" height="18" rx="1.7" fill="url(#boot)" stroke="#14203888" stroke-width=".65"/>').join('')}
- </g></g>`
+ const plug=`<g>
+ <path d="M-14 -12H4Q7 -12 7 -9V9Q7 12 4 12H-14Z" fill="url(#socket)"/>
+ <path d="M4 -10.5H13Q16 -10.5 20 -8L35 -7V7L20 8Q16 10.5 13 10.5H4Z" fill="url(#boot)"/>
+ <path d="M4 -9V9" stroke="#140e0a" stroke-opacity=".55" stroke-width="2"/>
+ <path d="M6 -8.5H12Q14 -8.5 16 -7" stroke="#fff" stroke-opacity=".38"/>
+ ${[19,23,27,31].map(x=>'<path d="M'+x+' -7q2 6 0 14" stroke="#110f14" stroke-opacity=".38" stroke-width="1.4"/><path d="M'+(x+1)+' -6q1 3 0 7" stroke="#fff" stroke-opacity=".21"/>').join('')}
+ <rect x="-10" y="-12" width="24" height="24" fill="url(#contactShade)"/>
+ </g>`
  return `<svg viewBox="0 0 ${w} 100" preserveAspectRatio="none">
  <defs>
- <linearGradient id="socket" x2="0" y2="1"><stop stop-color="#fffaeb"/><stop offset=".12" stop-color="#a79682"/><stop offset=".8" stop-color="#d7caba"/><stop offset="1" stop-color="#6c6258"/></linearGradient>
- <linearGradient id="glassJack" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".3" stop-color="#65839b"/><stop offset=".7" stop-color="#a4cde7"/><stop offset="1" stop-color="#415477"/></linearGradient>
+ <linearGradient id="socket" x2="0" y2="1"><stop stop-color="#271e19"/><stop offset=".16" stop-color="#877665"/><stop offset=".34" stop-color="#ded2b9"/><stop offset=".53" stop-color="#736257"/><stop offset=".9" stop-color="#2b221e"/><stop offset="1" stop-color="#75695d"/></linearGradient>
+ <linearGradient id="contactShade"><stop offset=".25" stop-color="#140f0b" stop-opacity=".85"/><stop offset="1" stop-color="#140f0b" stop-opacity="0"/></linearGradient>
  <linearGradient id="boot" x2="0" y2="1"><stop stop-color="#192031"/><stop offset=".1" stop-color="${ink}"/><stop offset=".22" stop-color="color-mix(in srgb,${ink},white 42%)"/><stop offset=".46" stop-color="${ink}"/><stop offset=".9" stop-color="color-mix(in srgb,${ink},black 55%)"/><stop offset="1" stop-color="${ink}"/></linearGradient>
  <filter id="shine" x="-10%" y="-150%" width="120%" height="400%"><feGaussianBlur stdDeviation="4"/></filter>
  <path id="fiber" d="${curve}"/>
