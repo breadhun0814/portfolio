@@ -513,7 +513,11 @@ document.addEventListener('keydown',e=>{
 if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.isComposing||q('dialog[open]'))return
 if(e.key==='Escape'){resetView();return}
 let i=/^[1-8]$/.test(e.key)?Number(e.key)-1:e.key==='ArrowRight'?(shown+1)%db.length:e.key==='ArrowLeft'?(shown<0?db.length-1:(shown+db.length-1)%db.length):-1
-if(i>=0){e.preventDefault();if(e.repeat)return;press(e.code||e.key,i);document.activeElement?.blur();selected=i;show(i);reveal(nav.children[i]);return}
+if(i>=0){e.preventDefault();if(e.repeat)return;press(e.code||e.key,i);document.activeElement?.blur();selected=i;show(i)
+ // Arrow navigation keeps the keyboard in place. Direct number selections reveal the details.
+ if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')reveal(nav.children[i])
+ return
+}
 if(e.key==='Enter'&&shown>=0&&(!e.target.closest('a,button')||(selected===shown&&e.target.closest('.row')===nav.children[shown].firstChild))){e.preventDefault();if(!e.repeat){let url=db[shown][14];if(url)window.open(url,'_blank','noopener');else openNotes(shown)}}
 })
 changeMode()
